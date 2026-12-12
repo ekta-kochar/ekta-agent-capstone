@@ -1,0 +1,73 @@
+"""SkillAlign's two local stdio tools."""
+import json
+import os
+from pathlib import Path
+from typing import Literal
+from uuid import uuid4
+
+from mcp.server.fastmcp import FastMCP
+
+from .schemas import Contract, PrepRequest, Text
+from .scoring import compute_skill_overlap as score
+
+mcp = FastMCP("SkillAlign")
+OUTPUT = Path(__file__).resolve().parents[2] / "outputs"
+
+
+class OverlapResponse(Contract):
+    """FastMCP needs explicit fields for the scorer's computed properties."""
+
+    matched_skills: list[str]
+    missing_skills: list[str]
+    matched_count: int
+    missing_count: int
+    required_count: int
+    status: Literal["scored", "unscorable"]
+    coverage_percentage: float | None
+
+
+@mcp.tool()
+def compute_skill_overlap(resume_skills: list[Text], jd_skills: list[Text]) -> OverlapResponse:
+    """Return matched and missing JD skills, counts and coverage."""
+    gap = score(resume_skills, jd_skills)
+    return OverlapResponse.model_validate(gap.model_dump(mode="json"))
+
+
+def _write_sheet(sheet: dict) -> str:
+    OUTPUT.mkdir(mode=0o700, exist_ok=True)
+    name = f"prep_{uuid4().hex}.json"
+    # Pin the directory and create exclusively, including on filename collisions.
+    directory = os.open(OUTPUT, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600, dir_fd=directory)
+        with os.fdopen(fd, "w", encoding="utf-8") as stream:
+            json.dump(sheet, stream, indent=2, ensure_ascii=False)
+    except FileExistsError:
+        raise ValueError("Prep sheet already exists") from None
+    finally:
+        os.close(directory)
+    return name
+
+
+@mcp.tool()
+def save_prep_sheet(sheet: PrepRequest) -> dict[str, str]:
+    """Save a validated prep sheet using original skill lists and JD-linked questions."""
+    gap = score(sheet.resume_skills, sheet.jd_skills)
+    required = set(gap.matched_skills + gap.missing_skills)
+    targets = {item.skill for item in sheet.questions}
+    if not targets <= required:
+        raise ValueError("Questions must reference exact JD skill labels")
+    if required and not targets.intersection(gap.missing_skills or gap.matched_skills):
+        raise ValueError("Include a question about a missing skill or a full-match skill")
+    payload = {"gap": gap.model_dump(mode="json"),
+               "questions": [q.model_dump() for q in sheet.questions]}
+    if not required:
+        payload["message"] = "Provide a job description with explicit skill requirements."
+    try:
+        return {"filename": _write_sheet(payload)}
+    except OSError:
+        raise ValueError("Cannot write to the prep sheet directory") from None
+
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")

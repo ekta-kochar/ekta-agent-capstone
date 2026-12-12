@@ -1,0 +1,2 @@
+Head of AI
+The role requires SQL, Python, Azure, Docker and NLP.

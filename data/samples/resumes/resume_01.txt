@@ -1,0 +1,2 @@
+Data Science
+My technical skills include Python, SQL, Java, Tableau and Docker.
