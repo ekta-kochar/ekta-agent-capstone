@@ -7,3 +7,7 @@ langfuse>=3,<5
 pydantic>=2,<3
 python-dotenv
 pytest
+streamlit>=1.50,<2
+reportlab
+pypdf
+defusedxml

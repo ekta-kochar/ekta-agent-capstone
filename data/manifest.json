@@ -1,4 +1,36 @@
 {
-  "resumes": {"resume_01": "resumes/resume_01.txt"},
-  "job_descriptions": {"jd_01": "job_descriptions/jd_01.txt"}
+  "resumes": {
+    "resume_01": "resumes/resume_01.txt",
+    "resume_02": "resumes/resume_02.txt",
+    "resume_eval_03": "resumes/resume_eval_03.txt",
+    "resume_eval_04": "resumes/resume_eval_04.txt",
+    "resume_eval_05": "resumes/resume_eval_05.txt",
+    "resume_eval_06": "resumes/resume_eval_06.txt",
+    "resume_eval_07": "resumes/resume_eval_07.txt",
+    "resume_eval_08": "resumes/resume_eval_08.txt",
+    "resume_eval_09": "resumes/resume_eval_09.txt",
+    "resume_eval_10": "resumes/resume_eval_10.txt",
+    "resume_eval_11": "resumes/resume_eval_11.txt",
+    "resume_eval_12": "resumes/resume_eval_12.txt",
+    "resume_eval_13": "resumes/resume_eval_13.txt",
+    "resume_eval_14": "resumes/resume_eval_14.txt",
+    "resume_eval_15": "resumes/resume_eval_15.txt"
+  },
+  "job_descriptions": {
+    "jd_01": "job_descriptions/jd_01.txt",
+    "jd_02": "job_descriptions/jd_02.txt",
+    "jd_eval_03": "job_descriptions/jd_eval_03.txt",
+    "jd_eval_04": "job_descriptions/jd_eval_04.txt",
+    "jd_eval_05": "job_descriptions/jd_eval_05.txt",
+    "jd_eval_06": "job_descriptions/jd_eval_06.txt",
+    "jd_eval_07": "job_descriptions/jd_eval_07.txt",
+    "jd_eval_08": "job_descriptions/jd_eval_08.txt",
+    "jd_eval_09": "job_descriptions/jd_eval_09.txt",
+    "jd_eval_10": "job_descriptions/jd_eval_10.txt",
+    "jd_eval_11": "job_descriptions/jd_eval_11.txt",
+    "jd_eval_12": "job_descriptions/jd_eval_12.txt",
+    "jd_eval_13": "job_descriptions/jd_eval_13.txt",
+    "jd_eval_14": "job_descriptions/jd_eval_14.txt",
+    "jd_eval_15": "job_descriptions/jd_eval_15.txt"
+  }
 }

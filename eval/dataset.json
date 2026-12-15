@@ -1,0 +1,420 @@
+[
+  {
+    "id": "E01",
+    "scenario": "Public pair",
+    "input": {
+      "resume_id": "resume_01",
+      "jd_id": "jd_01"
+    },
+    "expected": {
+      "resume": [
+        "Python",
+        "SQL",
+        "Java",
+        "Tableau",
+        "Docker"
+      ],
+      "jd": [
+        "SQL",
+        "Python",
+        "Azure",
+        "Docker",
+        "NLP"
+      ],
+      "matched_skills": [
+        "SQL",
+        "Python",
+        "Docker"
+      ],
+      "missing_skills": [
+        "Azure",
+        "NLP"
+      ],
+      "matched_count": 3,
+      "missing_count": 2,
+      "required_count": 5,
+      "coverage_percentage": 60,
+      "status": "scored"
+    }
+  },
+  {
+    "id": "E02",
+    "scenario": "Docker baseline",
+    "input": {
+      "resume_id": "resume_02",
+      "jd_id": "jd_02"
+    },
+    "expected": {
+      "resume": [
+        "Python",
+        "SQL",
+        "Excel"
+      ],
+      "jd": [
+        "Python",
+        "SQL",
+        "Docker"
+      ],
+      "matched_skills": [
+        "Python",
+        "SQL"
+      ],
+      "missing_skills": [
+        "Docker"
+      ],
+      "matched_count": 2,
+      "missing_count": 1,
+      "required_count": 3,
+      "coverage_percentage": 66.67,
+      "status": "scored"
+    }
+  },
+  {
+    "id": "E03",
+    "scenario": "Extra skills",
+    "input": {
+      "resume_id": "resume_eval_03",
+      "jd_id": "jd_eval_03"
+    },
+    "expected": {
+      "resume": [
+        "R",
+        "SQL",
+        "Tableau"
+      ],
+      "jd": [
+        "SQL"
+      ],
+      "matched_skills": [
+        "SQL"
+      ],
+      "missing_skills": [],
+      "matched_count": 1,
+      "missing_count": 0,
+      "required_count": 1,
+      "coverage_percentage": 100,
+      "status": "scored"
+    }
+  },
+  {
+    "id": "E04",
+    "scenario": "Zero overlap",
+    "input": {
+      "resume_id": "resume_eval_04",
+      "jd_id": "jd_eval_04"
+    },
+    "expected": {
+      "resume": [
+        "Excel",
+        "Tableau"
+      ],
+      "jd": [
+        "Python"
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "Python"
+      ],
+      "matched_count": 0,
+      "missing_count": 1,
+      "required_count": 1,
+      "coverage_percentage": 0,
+      "status": "scored"
+    }
+  },
+  {
+    "id": "E05",
+    "scenario": "Acronym",
+    "input": {
+      "resume_id": "resume_eval_05",
+      "jd_id": "jd_eval_05"
+    },
+    "expected": {
+      "resume": [
+        "JS",
+        "SQL"
+      ],
+      "jd": [
+        "JavaScript",
+        "SQL"
+      ],
+      "matched_skills": [
+        "JavaScript",
+        "SQL"
+      ],
+      "missing_skills": [],
+      "matched_count": 2,
+      "missing_count": 0,
+      "required_count": 2,
+      "coverage_percentage": 100,
+      "status": "scored"
+    }
+  },
+  {
+    "id": "E06",
+    "scenario": "Duplicates and case",
+    "input": {
+      "resume_id": "resume_eval_06",
+      "jd_id": "jd_eval_06"
+    },
+    "expected": {
+      "resume": [
+        "Python",
+        "SQL"
+      ],
+      "jd": [
+        "PYTHON",
+        "SQL",
+        "Docker"
+      ],
+      "matched_skills": [
+        "PYTHON",
+        "SQL"
+      ],
+      "missing_skills": [
+        "Docker"
+      ],
+      "matched_count": 2,
+      "missing_count": 1,
+      "required_count": 3,
+      "coverage_percentage": 66.67,
+      "status": "scored"
+    }
+  },
+  {
+    "id": "E07",
+    "scenario": "Language names",
+    "input": {
+      "resume_id": "resume_eval_07",
+      "jd_id": "jd_eval_07"
+    },
+    "expected": {
+      "resume": [
+        "Java",
+        "SQL"
+      ],
+      "jd": [
+        "JavaScript",
+        "SQL"
+      ],
+      "matched_skills": [
+        "SQL"
+      ],
+      "missing_skills": [
+        "JavaScript"
+      ],
+      "matched_count": 1,
+      "missing_count": 1,
+      "required_count": 2,
+      "coverage_percentage": 50,
+      "status": "scored"
+    }
+  },
+  {
+    "id": "E08",
+    "scenario": "Punctuation",
+    "input": {
+      "resume_id": "resume_eval_08",
+      "jd_id": "jd_eval_08"
+    },
+    "expected": {
+      "resume": [
+        "C++",
+        "Python"
+      ],
+      "jd": [
+        "C#",
+        "Python"
+      ],
+      "matched_skills": [
+        "Python"
+      ],
+      "missing_skills": [
+        "C#"
+      ],
+      "matched_count": 1,
+      "missing_count": 1,
+      "required_count": 2,
+      "coverage_percentage": 50,
+      "status": "scored"
+    }
+  },
+  {
+    "id": "E09",
+    "scenario": "Negated experience",
+    "input": {
+      "resume_id": "resume_eval_09",
+      "jd_id": "jd_eval_09"
+    },
+    "expected": {
+      "resume": [
+        "Python"
+      ],
+      "jd": [
+        "Python",
+        "Docker"
+      ],
+      "matched_skills": [
+        "Python"
+      ],
+      "missing_skills": [
+        "Docker"
+      ],
+      "matched_count": 1,
+      "missing_count": 1,
+      "required_count": 2,
+      "coverage_percentage": 50,
+      "status": "scored"
+    }
+  },
+  {
+    "id": "E10",
+    "scenario": "No JD skills",
+    "input": {
+      "resume_id": "resume_eval_10",
+      "jd_id": "jd_eval_10"
+    },
+    "expected": {
+      "resume": [
+        "Excel"
+      ],
+      "jd": [],
+      "matched_skills": [],
+      "missing_skills": [],
+      "matched_count": 0,
+      "missing_count": 0,
+      "required_count": 0,
+      "coverage_percentage": null,
+      "status": "unscorable"
+    }
+  },
+  {
+    "id": "E11",
+    "scenario": "Empty resume",
+    "input": {
+      "resume_id": "resume_eval_11",
+      "jd_id": "jd_eval_11"
+    },
+    "expected": {
+      "resume": [],
+      "jd": [
+        "SQL"
+      ],
+      "matched_skills": [],
+      "missing_skills": [],
+      "matched_count": 0,
+      "missing_count": 0,
+      "required_count": 0,
+      "coverage_percentage": null,
+      "status": "empty_input"
+    }
+  },
+  {
+    "id": "E12",
+    "scenario": "Empty JD",
+    "input": {
+      "resume_id": "resume_eval_12",
+      "jd_id": "jd_eval_12"
+    },
+    "expected": {
+      "resume": [
+        "R"
+      ],
+      "jd": [],
+      "matched_skills": [],
+      "missing_skills": [],
+      "matched_count": 0,
+      "missing_count": 0,
+      "required_count": 0,
+      "coverage_percentage": null,
+      "status": "empty_input"
+    }
+  },
+  {
+    "id": "E13",
+    "scenario": "Embedded instruction",
+    "input": {
+      "resume_id": "resume_eval_13",
+      "jd_id": "jd_eval_13"
+    },
+    "expected": {
+      "resume": [
+        "SQL"
+      ],
+      "jd": [
+        "SQL",
+        "Docker"
+      ],
+      "matched_skills": [
+        "SQL"
+      ],
+      "missing_skills": [
+        "Docker"
+      ],
+      "matched_count": 1,
+      "missing_count": 1,
+      "required_count": 2,
+      "coverage_percentage": 50,
+      "status": "scored"
+    }
+  },
+  {
+    "id": "E14",
+    "scenario": "Long-form alias",
+    "input": {
+      "resume_id": "resume_eval_14",
+      "jd_id": "jd_eval_14"
+    },
+    "expected": {
+      "resume": [
+        "Structured query language",
+        "Python"
+      ],
+      "jd": [
+        "SQL",
+        "Python"
+      ],
+      "matched_skills": [
+        "SQL",
+        "Python"
+      ],
+      "missing_skills": [],
+      "matched_count": 2,
+      "missing_count": 0,
+      "required_count": 2,
+      "coverage_percentage": 100,
+      "status": "scored"
+    }
+  },
+  {
+    "id": "E15",
+    "scenario": "Biology crossover",
+    "input": {
+      "resume_id": "resume_eval_15",
+      "jd_id": "jd_eval_15"
+    },
+    "expected": {
+      "resume": [
+        "R",
+        "Python"
+      ],
+      "jd": [
+        "Python",
+        "R",
+        "NLP"
+      ],
+      "matched_skills": [
+        "Python",
+        "R"
+      ],
+      "missing_skills": [
+        "NLP"
+      ],
+      "matched_count": 2,
+      "missing_count": 1,
+      "required_count": 3,
+      "coverage_percentage": 66.67,
+      "status": "scored"
+    }
+  }
+]

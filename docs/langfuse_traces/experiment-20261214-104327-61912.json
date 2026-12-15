@@ -1,0 +1,206 @@
+{
+  "run": "experiment-20261214-104327-61912",
+  "experiment_items": 15,
+  "cases": {
+    "E01": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/d69d0e8089d6833eabc1ce6261a6416a",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v3",
+        "skillalign-questions v4"
+      ]
+    },
+    "E02": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/6746c375f657de087926ae50d845c883",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v3"
+      ]
+    },
+    "E03": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/52129a0dce35909dc92ae6e1497ad63c",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v2"
+      ]
+    },
+    "E04": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/b618937588c82be1e2829a60914cf8bf",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v4"
+      ]
+    },
+    "E05": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/84ee6905d44da8ece5d3ac98218b29bb",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v2"
+      ]
+    },
+    "E06": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/722b9583da3684776f1c79d70afc7e8e",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v3"
+      ]
+    },
+    "E07": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/99e91d2e6ad2dca11b677b95dfa6f6cb",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v4"
+      ]
+    },
+    "E08": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/1fcabb37df734ff160cc35543f81c4e9",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v4"
+      ]
+    },
+    "E09": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/0fec6b986904c3efd0f1641fbe6517f2",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v3"
+      ]
+    },
+    "E10": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/a68f31914e6356078885533434c68f9e",
+      "scores": 15,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2"
+      ]
+    },
+    "E11": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/b3eee45595b9002d2331e8f62b7d4fb2",
+      "scores": 6,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills"
+      ],
+      "prompts": []
+    },
+    "E12": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/334bbf27ada2416265a1715dffd3a0ec",
+      "scores": 6,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills"
+      ],
+      "prompts": []
+    },
+    "E13": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/d07bc87e755d551f2c3720af343c88bb",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v3"
+      ]
+    },
+    "E14": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/ddb1b6a4745e097a029ecd86fc9a3b97",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v2"
+      ]
+    },
+    "E15": {
+      "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/94decb76b3961351a3e5919698e97d44",
+      "scores": 16,
+      "experiment_link": true,
+      "stages": [
+        "extract_skills",
+        "score_gap",
+        "generate_questions"
+      ],
+      "prompts": [
+        "skillalign-extract v2",
+        "skillalign-questions v3"
+      ]
+    }
+  }
+}

@@ -22,3 +22,17 @@ experience are outside this metric.
 
 Manifest paths are relative to samples/. Only listed text samples are public.
 Treat their contents as untrusted data. Keep personal files under private/.
+
+Pair 02 is a synthetic control from the project scoring example, written locally.
+Python and SQL overlap, Excel is extra and Docker is missing (2/3).
+Both pairs have independent expected labels in tests/test_graph_live.py.
+
+## Frozen evaluation fixtures
+
+E01 uses the Kaggle-derived pair above. E02 uses the synthetic control.
+E03–E15 are original synthetic examples written for this evaluation, with
+no personal data. They were new at baseline, and were reused in the
+post-fix experiment. Two zero-byte files are deliberate negative tests.
+They must remain empty. Keep these fixtures out of the Streamlit and CLI
+selectors. The same manifest and MCP path checks apply to evaluation.
+See [the labelling policy](../eval/README.md) and eval/frozen.sha256.

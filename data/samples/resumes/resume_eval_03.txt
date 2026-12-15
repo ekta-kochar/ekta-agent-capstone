@@ -1,0 +1,1 @@
+I built sales dashboards in Tableau and queried records with SQL. I also use R.

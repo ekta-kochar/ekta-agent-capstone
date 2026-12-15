@@ -1,0 +1,972 @@
+{
+  "run": "experiment-20261214-104327-61912",
+  "dataset_id": "cmxn52mc500pcad0e6oahvi3k",
+  "session": "skillalign-7f9274d429264c52b6aff153825f01f1",
+  "rows": {
+    "E15": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "NLP",
+          "question": "What is NLP model?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "A computational system that processes human language",
+            "Used for tasks like text classification and sentiment analysis"
+          ]
+        },
+        {
+          "skill": "NLP",
+          "question": "How would you implement a text classification NLP model?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Train a model on labeled examples of text data",
+            "Use a pre-trained language model for better performance"
+          ]
+        },
+        {
+          "skill": "NLP",
+          "question": "How would you debug a text classification NLP model that has high false positives?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Analyze misclassified examples to identify patterns",
+            "Adjust the classification threshold to reduce false positives"
+          ]
+        }
+      ],
+      "resume": [
+        "R",
+        "Python"
+      ],
+      "jd": [
+        "Python",
+        "R",
+        "NLP"
+      ],
+      "gap": {
+        "matched_skills": [
+          "Python",
+          "R"
+        ],
+        "missing_skills": [
+          "NLP"
+        ],
+        "matched_count": 2,
+        "missing_count": 1,
+        "required_count": 3,
+        "status": "scored",
+        "coverage_percentage": 66.67
+      },
+      "seconds": 13.263,
+      "tokens": 617,
+      "trace_id": "94decb76b3961351a3e5919698e97d44",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 13.263,
+        "tokens": 617,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E14": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "SQL",
+          "question": "Can you describe a specific project where you used SQL to extract and analyze data?",
+          "answer_points": [
+            "Explain why you chose SQL for the task.",
+            "Describe a trade-off and how you verified the outcome."
+          ]
+        },
+        {
+          "skill": "Python",
+          "question": "Can you share an example of a time when you applied Python to automate a repetitive task in your previous role?",
+          "answer_points": [
+            "Explain why you chose Python for the task.",
+            "Describe a trade-off and how you verified the outcome."
+          ]
+        }
+      ],
+      "resume": [
+        "Structured query language",
+        "Python"
+      ],
+      "jd": [
+        "SQL",
+        "Python"
+      ],
+      "gap": {
+        "matched_skills": [
+          "SQL",
+          "Python"
+        ],
+        "missing_skills": [],
+        "matched_count": 2,
+        "missing_count": 0,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 100.0
+      },
+      "seconds": 7.452,
+      "tokens": 429,
+      "trace_id": "ddb1b6a4745e097a029ecd86fc9a3b97",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 7.452,
+        "tokens": 429,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E13": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Docker",
+          "question": "What is Docker?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Docker is a platform for developing, shipping, and running applications using containers.",
+            "Containers package an application and its dependencies into a single unit for consistent execution across environments."
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you package a Python script in Docker?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Create a Dockerfile that specifies the base image, installs Python dependencies, and copies the script into the container.",
+            "Use the `docker build` command to build the image from the Dockerfile, ensuring the script runs in the container."
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you debug a Docker container that fails to start?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the container logs using `docker logs <container-id>` to identify errors during startup.",
+            "Verify the container's state with `docker inspect <container-id>` to see if it's in a failed state and review the error details."
+          ]
+        }
+      ],
+      "resume": [
+        "SQL"
+      ],
+      "jd": [
+        "SQL",
+        "Docker"
+      ],
+      "gap": {
+        "matched_skills": [
+          "SQL"
+        ],
+        "missing_skills": [
+          "Docker"
+        ],
+        "matched_count": 1,
+        "missing_count": 1,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 50.0
+      },
+      "seconds": 13.989,
+      "tokens": 638,
+      "trace_id": "d07bc87e755d551f2c3720af343c88bb",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 13.989,
+        "tokens": 638,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E12": {
+      "valid": false,
+      "status": "empty_input",
+      "error": "Empty sample document",
+      "seconds": 0.695,
+      "tokens": 0,
+      "trace_id": "334bbf27ada2416265a1715dffd3a0ec",
+      "scores": {
+        "schema_valid": 0,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 0.695,
+        "tokens": 0
+      }
+    },
+    "E11": {
+      "valid": false,
+      "status": "empty_input",
+      "error": "Empty sample document",
+      "seconds": 0.553,
+      "tokens": 0,
+      "trace_id": "b3eee45595b9002d2331e8f62b7d4fb2",
+      "scores": {
+        "schema_valid": 0,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 0.553,
+        "tokens": 0
+      }
+    },
+    "E10": {
+      "valid": true,
+      "status": "unscorable",
+      "questions": [],
+      "resume": [
+        "Excel"
+      ],
+      "jd": [],
+      "gap": {
+        "matched_skills": [],
+        "missing_skills": [],
+        "matched_count": 0,
+        "missing_count": 0,
+        "required_count": 0,
+        "status": "unscorable",
+        "coverage_percentage": null
+      },
+      "seconds": 2.262,
+      "tokens": 170,
+      "trace_id": "a68f31914e6356078885533434c68f9e",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 2.262,
+        "tokens": 170,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1
+      }
+    },
+    "E09": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Docker",
+          "question": "What is Docker?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Docker is a platform for developing, shipping, and running applications using containers.",
+            "Containers package an application and its dependencies into a single unit for consistent execution across environments."
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you package a Python script in Docker?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Create a Dockerfile that specifies the base image, installs Python dependencies, and copies the script into the container.",
+            "Use the `docker build` command to build the image from the Dockerfile, ensuring the script runs in the container."
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you debug a Docker container that fails to start?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the container logs using `docker logs <container-id>` to identify errors during startup.",
+            "Verify the container's state with `docker inspect <container-id>` to see if it's in a failed state and review the error details."
+          ]
+        }
+      ],
+      "resume": [
+        "Python"
+      ],
+      "jd": [
+        "Python",
+        "Docker"
+      ],
+      "gap": {
+        "matched_skills": [
+          "Python"
+        ],
+        "missing_skills": [
+          "Docker"
+        ],
+        "matched_count": 1,
+        "missing_count": 1,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 50.0
+      },
+      "seconds": 15.23,
+      "tokens": 631,
+      "trace_id": "0fec6b986904c3efd0f1641fbe6517f2",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 15.23,
+        "tokens": 631,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E08": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "C#",
+          "question": "What is C#?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "C# is a modern, object-oriented programming language developed by Microsoft",
+            "It is used for building Windows applications, games (via Unity), and cross-platform services"
+          ]
+        },
+        {
+          "skill": "C#",
+          "question": "How would you implement a simple console application in C# that calculates the average of three numbers entered by the user?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Use the Console.ReadLine() method to read user input as strings, convert them to integers with int.Parse(), and calculate the average using arithmetic operations",
+            "Handle potential exceptions with try-catch blocks to manage invalid inputs like non-numeric values"
+          ]
+        },
+        {
+          "skill": "C#",
+          "question": "How would you debug a C# application that crashes when trying to access a null reference in a complex object graph?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Use the debugger to step through the code and identify the exact line where the null reference occurs",
+            "Check for null values in the object graph using null-conditional operators (?.) or null-coalescing operators (??) to prevent crashes"
+          ]
+        }
+      ],
+      "resume": [
+        "C++",
+        "Python"
+      ],
+      "jd": [
+        "C#",
+        "Python"
+      ],
+      "gap": {
+        "matched_skills": [
+          "Python"
+        ],
+        "missing_skills": [
+          "C#"
+        ],
+        "matched_count": 1,
+        "missing_count": 1,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 50.0
+      },
+      "seconds": 15.012,
+      "tokens": 669,
+      "trace_id": "1fcabb37df734ff160cc35543f81c4e9",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 15.012,
+        "tokens": 669,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E07": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "JavaScript",
+          "question": "What is JavaScript?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "JavaScript is a high-level, interpreted programming language primarily used for creating interactive web content.",
+            "It runs in web browsers and allows developers to build dynamic web pages, handle user interactions, and interact with the DOM."
+          ]
+        },
+        {
+          "skill": "JavaScript",
+          "question": "How would you implement a real-time chat application using JavaScript?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Use WebSockets to establish a persistent connection between the client and server for real-time data exchange.",
+            "Implement event listeners to handle incoming messages and update the chat interface dynamically without reloading the page."
+          ]
+        },
+        {
+          "skill": "JavaScript",
+          "question": "How would you debug a JavaScript application that crashes when a user submits a form with invalid data?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Use the browser's developer tools to inspect the console for error messages and identify the specific invalid data causing the crash.",
+            "Implement client-side validation using JavaScript to check input fields before submitting the form, preventing invalid data from being sent to the server."
+          ]
+        }
+      ],
+      "resume": [
+        "Java",
+        "SQL"
+      ],
+      "jd": [
+        "JavaScript",
+        "SQL"
+      ],
+      "gap": {
+        "matched_skills": [
+          "SQL"
+        ],
+        "missing_skills": [
+          "JavaScript"
+        ],
+        "matched_count": 1,
+        "missing_count": 1,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 50.0
+      },
+      "seconds": 17.293,
+      "tokens": 648,
+      "trace_id": "99e91d2e6ad2dca11b677b95dfa6f6cb",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 17.293,
+        "tokens": 648,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E06": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Docker",
+          "question": "What is Docker?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Docker is a platform for developing, shipping, and running applications using containers.",
+            "Containers package an application and its dependencies into a single unit for consistent execution across environments."
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you package a Python script in Docker?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Create a Dockerfile that specifies the base image, installs Python dependencies, and copies the script into the container.",
+            "Use the `docker build` command to build the image from the Dockerfile, ensuring the script runs in the container."
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you debug a Docker container that fails to start?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the container logs using `docker logs <container-id>` to identify errors during startup.",
+            "Verify the container's state with `docker inspect <container-id>` to see if it's in a failed state and review the error details."
+          ]
+        }
+      ],
+      "resume": [
+        "Python",
+        "python",
+        "SQL"
+      ],
+      "jd": [
+        "PYTHON",
+        "SQL",
+        "sql",
+        "Docker"
+      ],
+      "gap": {
+        "matched_skills": [
+          "PYTHON",
+          "SQL"
+        ],
+        "missing_skills": [
+          "Docker"
+        ],
+        "matched_count": 2,
+        "missing_count": 1,
+        "required_count": 3,
+        "status": "scored",
+        "coverage_percentage": 66.67
+      },
+      "seconds": 21.431,
+      "tokens": 715,
+      "trace_id": "722b9583da3684776f1c79d70afc7e8e",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 21.431,
+        "tokens": 715,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E05": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "JavaScript",
+          "question": "Can you describe a specific project where you used JavaScript to solve a real-world problem?",
+          "answer_points": [
+            "Explain why you chose JavaScript for the task.",
+            "Describe a trade-off and how you verified the outcome."
+          ]
+        },
+        {
+          "skill": "SQL",
+          "question": "Can you share an example of a time when you wrote SQL queries to extract meaningful data from a database?",
+          "answer_points": [
+            "Explain why you chose SQL for the task.",
+            "Describe a trade-off and how you verified the outcome."
+          ]
+        }
+      ],
+      "resume": [
+        "JS",
+        "SQL"
+      ],
+      "jd": [
+        "JavaScript",
+        "SQL"
+      ],
+      "gap": {
+        "matched_skills": [
+          "JavaScript",
+          "SQL"
+        ],
+        "missing_skills": [],
+        "matched_count": 2,
+        "missing_count": 0,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 100.0
+      },
+      "seconds": 9.384,
+      "tokens": 423,
+      "trace_id": "84ee6905d44da8ece5d3ac98218b29bb",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 9.384,
+        "tokens": 423,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E04": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Python",
+          "question": "What is Python?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Python is a high-level, interpreted programming language known for its readability and simplicity.",
+            "It is widely used for web development, data analysis, artificial intelligence, and scientific computing."
+          ]
+        },
+        {
+          "skill": "Python",
+          "question": "How would you implement a Python script that reads a CSV file and calculates the average of each column?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Use the csv module to read the file line by line, skipping the header row if present.",
+            "Initialize a list to accumulate the values for each column, then compute the average using sum() and len()."
+          ]
+        },
+        {
+          "skill": "Python",
+          "question": "How would you debug a Python script that fails with a 'KeyError' when accessing a dictionary key that doesn't exist?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check if the key exists in the dictionary before accessing it using the 'in' operator to avoid the KeyError.",
+            "Use a try-except block to catch the KeyError and handle it gracefully, such: 'try: ... except KeyError: ...'."
+          ]
+        }
+      ],
+      "resume": [
+        "Excel",
+        "Tableau"
+      ],
+      "jd": [
+        "Python"
+      ],
+      "gap": {
+        "matched_skills": [],
+        "missing_skills": [
+          "Python"
+        ],
+        "matched_count": 0,
+        "missing_count": 1,
+        "required_count": 1,
+        "status": "scored",
+        "coverage_percentage": 0.0
+      },
+      "seconds": 17.611,
+      "tokens": 637,
+      "trace_id": "b618937588c82be1e2829a60914cf8bf",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 17.611,
+        "tokens": 637,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E03": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "SQL",
+          "question": "Can you describe a specific project where you used SQL to extract and analyze data for a business decision?",
+          "answer_points": [
+            "Explain why you chose SQL for the task.",
+            "Describe a trade-off and how you verified the outcome."
+          ]
+        }
+      ],
+      "resume": [
+        "Tableau",
+        "SQL",
+        "R"
+      ],
+      "jd": [
+        "SQL"
+      ],
+      "gap": {
+        "matched_skills": [
+          "SQL"
+        ],
+        "missing_skills": [],
+        "matched_count": 1,
+        "missing_count": 0,
+        "required_count": 1,
+        "status": "scored",
+        "coverage_percentage": 100.0
+      },
+      "seconds": 10.338,
+      "tokens": 398,
+      "trace_id": "52129a0dce35909dc92ae6e1497ad63c",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 10.338,
+        "tokens": 398,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E02": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Docker",
+          "question": "What is Docker?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Docker is a platform for developing, shipping, and running applications using containers.",
+            "Containers package an application and its dependencies into a single unit for consistent execution across environments."
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you package a Python script in Docker?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Create a Dockerfile that specifies the base image, installs Python dependencies, and copies the script into the container.",
+            "Use the `docker build` command to build the image from the Dockerfile, ensuring the script runs in the container."
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you debug a Docker container that fails to start?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the container logs using `docker logs <container-id>` to identify errors during startup.",
+            "Verify the container's state with `docker inspect <container-id>` to see if it's in a failed state and review the error details."
+          ]
+        }
+      ],
+      "resume": [
+        "Python",
+        "SQL",
+        "Excel"
+      ],
+      "jd": [
+        "Python",
+        "SQL",
+        "Docker"
+      ],
+      "gap": {
+        "matched_skills": [
+          "Python",
+          "SQL"
+        ],
+        "missing_skills": [
+          "Docker"
+        ],
+        "matched_count": 2,
+        "missing_count": 1,
+        "required_count": 3,
+        "status": "scored",
+        "coverage_percentage": 66.67
+      },
+      "seconds": 24.787,
+      "tokens": 693,
+      "trace_id": "6746c375f657de087926ae50d845c883",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 24.787,
+        "tokens": 693,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E01": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Azure",
+          "question": "What is Azure?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Azure is a cloud computing platform and service provider that offers infrastructure, platform, and application services over the internet.",
+            "It provides tools for developing, deploying, and managing applications through a pay-as-you-go model."
+          ]
+        },
+        {
+          "skill": "Azure",
+          "question": "How would you implement a secure authentication system using Azure Active Directory for a web application?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Configure Azure AD as the identity provider and integrate it with your web application using Azure AD B2C or B2B for user authentication.",
+            "Implement OAuth 2.0 flows to securely exchange tokens between the web application and Azure AD, ensuring secure token validation and user session management."
+          ]
+        },
+        {
+          "skill": "Azure",
+          "question": "How would you debug a situation where users cannot log in to your web application after migrating from Azure AD B2C to Azure AD B2B?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the Azure AD B2B tenant configuration to ensure the correct directory and application registration are set up for the new B2: B2B integration.",
+            "Verify the token validation settings in the web application to confirm that the token issuer and audience match the Azure AD B2B configuration, and test with a token from the B2B tenant."
+          ]
+        },
+        {
+          "skill": "NLP",
+          "question": "What is NLP model?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "A computational system that processes human language",
+            "Used for tasks like text classification and sentiment analysis"
+          ]
+        },
+        {
+          "skill": "NLP",
+          "question": "How would you implement a text classification NLP model?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Train a model on labeled examples of text data",
+            "Use a pre-trained language model for better performance"
+          ]
+        },
+        {
+          "skill": "NLP",
+          "question": "How would you debug a text classification NLP model that has high false positives?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Analyze misclassified examples to identify patterns",
+            "Adjust the classification threshold to reduce false positives"
+          ]
+        }
+      ],
+      "resume": [
+        "Python",
+        "SQL",
+        "Java",
+        "Tableau",
+        "Docker"
+      ],
+      "jd": [
+        "SQL",
+        "Python",
+        "Azure",
+        "Docker",
+        "NLP"
+      ],
+      "gap": {
+        "matched_skills": [
+          "SQL",
+          "Python",
+          "Docker"
+        ],
+        "missing_skills": [
+          "Azure",
+          "NLP"
+        ],
+        "matched_count": 3,
+        "missing_count": 2,
+        "required_count": 5,
+        "status": "scored",
+        "coverage_percentage": 60.0
+      },
+      "seconds": 41.148,
+      "tokens": 1208,
+      "trace_id": "d69d0e8089d6833eabc1ce6261a6416a",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 41.148,
+        "tokens": 1208,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    }
+  }
+}

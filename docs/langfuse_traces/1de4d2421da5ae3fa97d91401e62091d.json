@@ -1,0 +1,33 @@
+{
+  "trace_id": "1de4d2421da5ae3fa97d91401e62091d",
+  "session_id": "skillalign-77f1cec0e19f405d8702978aab834338",
+  "stages": {
+    "extract_skills": {
+      "seconds": 11.609,
+      "prompt": "skillalign-extract",
+      "version": 2,
+      "tokens": 369,
+      "input_tokens": 153,
+      "output_tokens": 216
+    },
+    "score_gap": {
+      "seconds": 0.016,
+      "tokens": 0
+    },
+    "generate_questions": {
+      "seconds": 3.395,
+      "prompt": "skillalign-questions",
+      "version": 2,
+      "tokens": 198,
+      "input_tokens": 112,
+      "output_tokens": 86
+    }
+  },
+  "tools": [
+    "compute_skill_overlap",
+    "read_text_file",
+    "read_text_file",
+    "save_prep_sheet"
+  ],
+  "url": "https://cloud.langfuse.com/project/REDACTED_PROJECT_ID/traces/1de4d2421da5ae3fa97d91401e62091d"
+}

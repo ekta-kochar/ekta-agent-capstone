@@ -1,0 +1,1 @@
+Required: PYTHON, SQL, sql and Docker. Docker is essential.

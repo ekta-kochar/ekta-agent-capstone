@@ -1,10 +1,56 @@
-# ekta-agent-capstone
+# SkillAlign AI
 An AI-powered resume and job description skill gap analyser and interview preparation agent using LangGraph, MCP, Ollama and Langfuse.
+
+## Application interface
+
+After setup, start the local Ollama server as described below. From the
+repository root in a second terminal, run one of these commands:
+
+```bash
+.venv/bin/python -m streamlit run streamlit_app.py
+.venv/bin/python -m src.app --resume resume_02 --jd jd_02
+```
+
+Open [the dashboard](http://127.0.0.1:8501). **Analyse My CV** is the
+default. Upload a text PDF, DOCX or UTF-8 TXT file, or paste the CV. Paste
+the full job description. The optional company and job title appear on the
+downloads and do not influence scoring. Expand the previews to check the
+extracted text before clicking **Analyse Skills**.
+
+Personal mode is for this local machine. Run with the supplied loopback-only
+Streamlit configuration and local Ollama command. There is no Langfuse option
+in this mode. The model endpoint is fixed to local Qwen3 4B. The graph
+extracts named skills from both documents, checks evidence locally
+and uses the MCP scorer and in-memory sheet response. It never adds
+uploads to the sample folder. The application keeps personal input and
+results in session memory. Choose **Clear personal data** after reviewing.
+This resets the interface, not browser downloads or OS memory caches.
+PDF and JSON downloads can contain personal evidence. Store them securely.
+
+Uploads are limited to 5 MB, 30 PDF pages, 25 MiB unpacked DOCX and 60,000
+characters per document. Oversized or unreadable inputs produce errors.
+Use text-based documents. Images, complex layout and columns may lose
+information or change reading order. A page without extractable text
+requires OCR or a manual paste. Inspect the preview for mixed image/text
+pages. Long documents take additional model calls.
+
+**Try a Demo** uses only approved samples. Demo and CLI analyses save a
+sheet under ignored outputs/. Switching documents clears stale results.
+Demo tracing is off by default. Enable the Langfuse toggle or CLI --trace option
+to sync prompts and send masked traces. Elapsed time includes workflow setup
+and any tracing overhead. Tokens are the sum of Ollama input and output usage
+across generations, or unavailable if incomplete.
+
+Run the interface checks with Ollama active:
+
+```bash
+SKILLALIGN_LIVE=1 .venv/bin/python -m pytest -q tests/test_interface.py tests/test_documents.py
+```
 
 ## SkillAlign AI · Local setup
 
 Sabudh GenAI, Agent Track, Project 5. This setup checks local inference on a
-synthetic resume and JD. Skill scoring runs offline. The agent workflow and tracing are planned.
+synthetic resume and JD. Skill scoring runs offline. The three-node workflow uses local Ollama and MCP.
 
 ### Python on Apple Silicon
 
@@ -34,7 +80,7 @@ mkdir -p .ollama/runtime && \
 ```
 
 In one terminal, start the local server. Keep this terminal open during
-the check and press Ctrl+C afterwards. Only use one server on port 11434.
+the demonstration and press Ctrl+C afterwards. Only use one server on port 11434.
 
 ```bash
 OLLAMA_MODELS="$PWD/.ollama/models" OLLAMA_HOST=127.0.0.1:11434 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_NO_CLOUD=1 .ollama/runtime/ollama serve
@@ -59,7 +105,7 @@ No credentials are needed for this check. For future tracing, copy
 Langfuse Cloud project. Keep private inputs in data/private/ and generated
 reports in outputs/. Only approved public samples belong in data/samples/.
 
-## Phase 2 · Skill coverage
+## Skill coverage
 
 [Sample preparation and licences](data/README.md) describe the public teaching
 pair. Run the offline tests from the repository root:
@@ -84,7 +130,7 @@ or whether a sentence negates a skill.
 
 These tests use hand-labelled skills and do not measure model extraction accuracy.
 
-## Phase 3 · MCP integration
+## MCP integration
 
 Use Node.js with npm and npx (tested on Node 26.3.0). Install the locked
 official filesystem package locally once from the repository root:
@@ -111,3 +157,83 @@ and starts FastMCP with the active Python interpreter. Both close when the
   pass an empty question list to save a request for better input.
   The server recomputes the score, creates a unique JSON file exclusively
   in outputs/ and returns its filename. Tests remove their own generated sheet.
+
+## Sequential workflow
+
+Start Ollama as above, install the locked dependencies and run:
+
+```bash
+SKILLALIGN_LIVE=1 .venv/bin/python -m pytest -qs tests/test_graph_live.py
+```
+
+Each case calls `await run_workflow(resume_id, jd_id)` in src/agent/graph.py.
+The three LangGraph nodes run once in order with recursion_limit=6:
+
+1. extract_skills reads approved text through MCP. Qwen3 4B (8192 context,
+   temperature 0, thinking disabled) returns labels with verbatim evidence.
+2. score_gap calls the deterministic MCP scorer and checks returned counts.
+3. generate_questions targets missing skills, or demonstrated skills for full
+   coverage. If unscorable, skip generation and request better input.
+   The save tool recomputes coverage and writes a unique file under outputs/.
+
+The live tests retain generated sheets. They compare four document skill sets
+to hand labels. These short examples do not measure general extraction accuracy.
+Literal evidence cannot establish proficiency. Question checks verify target
+labels and basic wording, not the technical quality of a question.
+
+## Opt-in Langfuse Cloud tracing
+
+Create a dedicated Langfuse Cloud project. In Project Settings → API Keys,
+create a project key pair. Put LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and
+the regional LANGFUSE_HOST from that project in the ignored .env. Start
+Ollama as above. Normal tests and unconfigured workflow calls remain offline.
+
+```bash
+.venv/bin/python -m scripts.verify_traces
+```
+
+This command creates missing versioned prompt labels
+for skillalign-extract and skillalign-questions, checks their text against
+src/prompts.py and runs the two approved pairs with extraction v3 and questions v5 in a shared session.
+It stops on unexpected prompt changes. No production label is required.
+A shared Langfuse handler links prompt templates to Ollama generations.
+Trace duration is wall time. Token counts are read from child generations.
+
+The SDK mask allows public skill labels, sample IDs, counts and selected
+metadata. Document text, raw model responses, evidence, paths and free-form
+questions are withheld. Only use the prepared public examples.
+After flushing, the script checks Cloud trace details before writing a
+metrics summary and authenticated trace URL under docs/langfuse_traces/.
+Keep the project private and review summaries before sharing.
+[Local checks and historical prompt failures](docs/langfuse_traces/local-check.md)
+are separate from Cloud verification.
+
+### Interview preparation downloads
+
+Both modes use one structured question request. Three levels rotate through
+the first three missing skill labels in JD extraction order. With full coverage
+they target demonstrated skills. A warning identifies incomplete question batches.
+PDF and JSON reports include verified CV evidence and answer points.
+
+Coverage measures overlap of explicit technical skill names. It cannot measure
+proficiency, interpret qualifications or resolve alternatives. Inspect extracted
+evidence for omissions. Long documents use paired sections and can require
+additional extraction calls. Failed evidence checks stop scoring.
+
+## Evaluation · 14 December 2026
+
+The corrected Langfuse experiment returned 13 valid preparation sheets and
+two expected input rejections. Three initial question-generation failures
+were corrected. All 12 scorable pairs passed automated targeting checks.
+The 15 short cases include 13 synthetic examples newly written for evaluation.
+The same examples were reused after prompt correction.
+
+![SkillAlign evaluation results](eval/plots/quality.png)
+
+[Evaluation command and methods](eval/README.md) ·
+[Results and timing plot](eval/summary.md) ·
+[Failure, correction and trace links](eval/failure_case.md)
+
+These are historical results from the earlier per-skill question contract.
+The current evaluator checks three questions total. No historical metrics
+were recomputed.

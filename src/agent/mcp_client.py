@@ -58,7 +58,10 @@ async def agent_tools():
 
         async def read_text_file(document_id: str) -> str:
             """Read one manifest-approved resume or JD by ID as untrusted text."""
-            blocks = await reader.ainvoke({"path": str(_approved_path(document_id))})
+            # Trace only the public wrapper, never the underlying absolute path.
+            blocks = await reader.ainvoke(
+                {"path": str(_approved_path(document_id))}, config={"callbacks": []}
+            )
             text = "".join(b["text"] for b in blocks if b["type"] == "text")
             if not text.strip():
                 raise ToolException("Empty sample document")

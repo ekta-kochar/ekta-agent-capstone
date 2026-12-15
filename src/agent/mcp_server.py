@@ -50,19 +50,30 @@ def _write_sheet(sheet: dict) -> str:
 
 
 @mcp.tool()
-def save_prep_sheet(sheet: PrepRequest) -> dict[str, str]:
+def save_prep_sheet(sheet: PrepRequest, memory_only: bool = False) -> dict[str, str]:
     """Save a validated prep sheet using original skill lists and JD-linked questions."""
     gap = score(sheet.resume_skills, sheet.jd_skills)
     required = set(gap.matched_skills + gap.missing_skills)
     targets = {item.skill for item in sheet.questions}
-    if not targets <= required:
-        raise ValueError("Questions must reference exact JD skill labels")
-    if required and not targets.intersection(gap.missing_skills or gap.matched_skills):
-        raise ValueError("Include a question about a missing skill or a full-match skill")
+    focus = set(gap.missing_skills or gap.matched_skills)
+    if not targets <= required or (focus and not targets.intersection(focus) and not sheet.warnings):
+        raise ValueError("Expected questions linked to the selected JD skills")
     payload = {"gap": gap.model_dump(mode="json"),
-               "questions": [q.model_dump() for q in sheet.questions]}
+               "questions": [q.model_dump(exclude_none=True) for q in sheet.questions]}
+    if sheet.matched_evidence is not None:
+        if {s.skill for s in sheet.matched_evidence} != set(gap.matched_skills):
+            raise ValueError("Evidence must cover the matched skills")
+        payload["matched_evidence"] = [s.model_dump() for s in sheet.matched_evidence]
+    if sheet.warnings:
+        payload["warnings"] = sheet.warnings
+    if sheet.suggestions is not None:
+        if set(sheet.suggestions) != targets or not targets <= focus:
+            raise ValueError("Unexpected practice target")
+        payload["suggestions"] = sheet.suggestions
     if not required:
         payload["message"] = "Provide a job description with explicit skill requirements."
+    if memory_only:
+        return {"content": json.dumps(payload, ensure_ascii=False)}
     try:
         return {"filename": _write_sheet(payload)}
     except OSError:
