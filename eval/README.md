@@ -1,20 +1,35 @@
 # SkillAlign evaluation
 
-Run from the project root after the Python, Node, Ollama and Langfuse Cloud
-setup in the [README](../README.md). These commands use the configured project
-and create a new experiment. They do not replace historical measurements.
+[Submission results](submission-verification.md) · [Historical comparison](summary.md) · [Failure analysis](failure_case.md)
+
+## Reproduce the submission evaluation
+
+Complete the [local setup and Langfuse configuration](../README.md) first.
+Run from the repository root with Ollama active. The first command checks
+the frozen inputs offline. The second creates a new Cloud experiment and
+prints its run name.
 
 ```bash
 .venv/bin/python -m pytest -q tests/test_evaluation.py
 .venv/bin/python -m eval.run_eval
-# Substitute the experiment filename printed by the runner.
-.venv/bin/python -m eval.verify eval/runs/experiment-20261214-104327-61912.json
-.venv/bin/python -m eval.report eval/runs/benchmark-20261214-103830-0ce96.json eval/runs/experiment-20261214-104327-61912.json
 ```
 
-The runner prints a run name. The checkpoint is eval/runs/ followed by that
-name and .json. Wait for Cloud ingestion before verification. The report
-command reproduces the included figures using Arial or DejaVu Sans.
+After Cloud ingestion, paste the **new** run name when prompted, without
+the directory or file extension. The verifier checks all experiment links
+and numeric values against the local run.
+
+```bash
+printf 'New experiment name: '
+read -r RUN
+.venv/bin/python -m eval.verify "eval/runs/${RUN}.json"
+```
+
+If ingestion is incomplete, repeat only verification. The verifier writes
+to `docs/langfuse_traces/` using the run name. Redact project identifiers
+before sharing. Avoid using archived names, which would overwrite existing
+evidence. The historical `eval.report` utility writes to fixed plot paths
+and uses the older comparison layout. The submission plots are stored in
+their own [run directory](plots/experiment-20261215-124820-2e4a7/).
 
 ## Design and labels
 

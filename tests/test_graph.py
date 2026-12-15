@@ -94,7 +94,7 @@ def test_unrelated_docker_example_is_rejected(monkeypatch):
 
     wrong = json.dumps({"beginner":{"question":"How do you package a script?",
                                       "answer_points":["One","Two"]}})
-    model = CheckPrompt(extraction([], ["Azure"]), wrong)
+    model = CheckPrompt(extraction(["Python"], ["Azure"]), wrong)
     monkeypatch.setattr(graph, "ChatOllama", lambda **kwargs: model)
     result = asyncio.run(graph.run_workflow("resume_01","jd_01"))
     path = OUTPUT / result["filename"]
@@ -131,3 +131,36 @@ def test_private_batch_keeps_valid_items_and_stays_local(monkeypatch):
     assert set(OUTPUT.glob("*.json")) == before
     with pytest.raises(graph.WorkflowError, match="cannot be traced"):
         graph.build_graph({}, model, trace=object(), private_docs=docs)
+
+
+@pytest.mark.parametrize("extended", [False, True])
+def test_machine_learning_jd_quote_regression(extended):
+    """Replay the two observed Qwen responses, including the invented colon."""
+    cv = "I have experience in Python, SQL and machine learning."
+    jd = "The candidate must have experience in Python, SQL,\nmachine learning, Docker and AWS."
+    skills = ["Python", "SQL", "machine learning"]
+    if extended:
+        cv += "\nI have developed classification and regression models."
+        skills += ["classification", "regression"]
+    raw = json.loads(extraction(skills, ["Python", "SQL", "machine learning", "Docker", "AWS"]))
+    if extended:
+        raw["jd"][2]["evidence"] = "machine: learning"
+    model = ScriptedModel(json.dumps(raw))
+    docs = graph.Documents(resume=cv, jd=jd)
+    verified = asyncio.run(graph.extract_documents(model, docs))
+    assert verified.jd[2].evidence == "machine learning"
+    assert [s.skill for s in verified.resume] == skills
+    from src.agent.scoring import compute_skill_overlap
+    gap = compute_skill_overlap([s.skill for s in verified.resume], [s.skill for s in verified.jd])
+    assert gap.coverage_percentage == 60
+    assert gap.missing_skills == ("Docker", "AWS")
+
+
+@pytest.mark.parametrize("jd", ["machine vision", "no experience with machine learning",
+                                 "machine learning or machine learning", "machine learningXYZ"])
+def test_bad_quote_requires_unique_grounded_jd_label(jd):
+    raw = json.loads(extraction(["Python"], ["machine learning"]))
+    raw["jd"][0]["evidence"] = "machine: learning"
+    with pytest.raises(ValueError, match="Unsupported jd"):
+        asyncio.run(graph.extract_documents(ScriptedModel(json.dumps(raw)),
+                                            graph.Documents(resume="Python", jd=jd)))

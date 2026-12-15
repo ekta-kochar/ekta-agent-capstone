@@ -1,0 +1,984 @@
+{
+  "run": "experiment-20261215-114846-af4dc",
+  "dataset_id": "cmxn52mc500pcad0e6oahvi3k",
+  "session": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+  "rows": {
+    "E15": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "NLP",
+          "question": "What is NLP?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "NLP stands for Natural Language Processing, which involves teaching computers to understand and generate human language.",
+            "It uses techniques like tokenization, part-of-speech tagging, and semantic analysis to process text data."
+          ]
+        },
+        {
+          "skill": "NLP",
+          "question": "How would you implement a chatbot that understands user intent using NLP?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Use a pre-trained language model like BERT or GPT-3 to extract meaning from user queries and map them to specific intents.",
+            "Implement intent classification with a classifier trained on labeled datasets to handle real-world variations in user language."
+          ]
+        },
+        {
+          "skill": "NLP",
+          "question": "How would you troubleshoot a chatbot that fails to understand user queries despite having a good NLP pipeline?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check for tokenization issues by analyzing the input text to ensure proper word segmentation and handling of special characters.",
+            "Validate the intent classification model's performance using metrics like precision and recall to identify misclassifications in edge cases."
+          ]
+        }
+      ],
+      "resume": [
+        "R",
+        "Python"
+      ],
+      "jd": [
+        "Python",
+        "R",
+        "NLP"
+      ],
+      "gap": {
+        "matched_skills": [
+          "Python",
+          "R"
+        ],
+        "missing_skills": [
+          "NLP"
+        ],
+        "matched_count": 2,
+        "missing_count": 1,
+        "required_count": 3,
+        "status": "scored",
+        "coverage_percentage": 66.67
+      },
+      "seconds": 14.464,
+      "tokens": 672,
+      "trace_id": "d0463b2ed758d07c09270c0fddf198e7",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 14.464,
+        "tokens": 672,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E14": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "SQL",
+          "question": "What is a primary key in SQL?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "A unique identifier for a table's records",
+            "Ensures data integrity by preventing duplicate entries"
+          ]
+        },
+        {
+          "skill": "Python",
+          "question": "How would you implement a real-time data pipeline using Python?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Use libraries like Apache Kafka or Pandas for stream processing",
+            "Implement error handling and data validation to maintain pipeline reliability"
+          ]
+        },
+        {
+          "skill": "SQL",
+          "question": "How do you troubleshoot slow query performance in SQL?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Analyze query execution plans and index usage",
+            "Optimize queries by adding appropriate indexes or refactoring complex joins"
+          ]
+        }
+      ],
+      "resume": [
+        "Structured query language",
+        "Python"
+      ],
+      "jd": [
+        "SQL",
+        "Python"
+      ],
+      "gap": {
+        "matched_skills": [
+          "SQL",
+          "Python"
+        ],
+        "missing_skills": [],
+        "matched_count": 2,
+        "missing_count": 0,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 100.0
+      },
+      "seconds": 9.82,
+      "tokens": 570,
+      "trace_id": "9c7d786e2ba24c5dfb1a74f3b5b12358",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 9.82,
+        "tokens": 570,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E13": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Docker",
+          "question": "What is Docker?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Docker is a platform for developing, shipping, and running applications using containers",
+            "Containers package an application and its dependencies into a single unit for consistent execution across environments"
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you package a Python script in Docker to ensure it runs consistently across different environments?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Create a Dockerfile with a base image (e.g., Python 3.9), install dependencies via pip, and define the command to run the script",
+            "Use a multi-stage build to minimize the final image size by separating build and runtime dependencies"
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you troubleshoot a Docker container failing to start with the error 'No such file or directory' for a specific file?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the container's filesystem using `docker exec -it <container> ls -l <path>` to verify file existence",
+            "Review the Dockerfile for correct file paths and ensure the file is copied during the build process using `COPY`"
+          ]
+        }
+      ],
+      "resume": [
+        "SQL"
+      ],
+      "jd": [
+        "SQL",
+        "Docker"
+      ],
+      "gap": {
+        "matched_skills": [
+          "SQL"
+        ],
+        "missing_skills": [
+          "Docker"
+        ],
+        "matched_count": 1,
+        "missing_count": 1,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 50.0
+      },
+      "seconds": 12.535,
+      "tokens": 661,
+      "trace_id": "70f320fc4d52f9ce7b241f9f413231f9",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 12.535,
+        "tokens": 661,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E12": {
+      "valid": false,
+      "status": "empty_input",
+      "error": "Empty sample document",
+      "seconds": 0.634,
+      "tokens": 0,
+      "trace_id": "6f5b496217231d83c58008f27243e83d",
+      "scores": {
+        "schema_valid": 0,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 0.634,
+        "tokens": 0
+      }
+    },
+    "E11": {
+      "valid": false,
+      "status": "empty_input",
+      "error": "Empty sample document",
+      "seconds": 0.502,
+      "tokens": 0,
+      "trace_id": "5b8fff9ce9351b9e5d65e7085b1dc9da",
+      "scores": {
+        "schema_valid": 0,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 0.502,
+        "tokens": 0
+      }
+    },
+    "E10": {
+      "valid": true,
+      "status": "unscorable",
+      "questions": [],
+      "resume": [
+        "Excel"
+      ],
+      "jd": [],
+      "gap": {
+        "matched_skills": [],
+        "missing_skills": [],
+        "matched_count": 0,
+        "missing_count": 0,
+        "required_count": 0,
+        "status": "unscorable",
+        "coverage_percentage": null
+      },
+      "seconds": 1.986,
+      "tokens": 199,
+      "trace_id": "2da08f3f4de2f2db0a2199303e49236e",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 1.986,
+        "tokens": 199,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1
+      }
+    },
+    "E09": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Docker",
+          "question": "What is Docker?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Docker is a platform for developing, shipping, and running applications using containers",
+            "Containers package an application and its dependencies into a single unit for consistent execution across environments"
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you package a Python script in Docker to ensure it runs consistently across different environments?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Create a Dockerfile with a base image (e.g., Python 3.9), install dependencies via pip, and define the command to run the script",
+            "Use a multi-stage build to minimize the final image size by separating build and runtime dependencies"
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you troubleshoot a Docker container failing to start with the error 'No such file or directory' for a specific file?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the container's filesystem using `docker exec -it <container> ls -l <path>` to verify file existence",
+            "Review the Dockerfile for correct file paths and ensure the file is copied during the build process using `COPY`"
+          ]
+        }
+      ],
+      "resume": [
+        "Python"
+      ],
+      "jd": [
+        "Python",
+        "Docker"
+      ],
+      "gap": {
+        "matched_skills": [
+          "Python"
+        ],
+        "missing_skills": [
+          "Docker"
+        ],
+        "matched_count": 1,
+        "missing_count": 1,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 50.0
+      },
+      "seconds": 11.897,
+      "tokens": 654,
+      "trace_id": "7f323e463783400dcee289a0b5169da9",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 11.897,
+        "tokens": 654,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E08": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "C#",
+          "question": "What is the difference between a variable and a constant in C#?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "A variable can be changed after initialization, while a constant cannot be changed once defined.",
+            "Constants are typically declared with the 'const' keyword and must be initialized at declaration time."
+          ]
+        },
+        {
+          "skill": "C#",
+          "question": "How would you implement a feature that allows users to dynamically add and remove items from a list in C#?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Use a List<T> for dynamic collection management and provide methods like Add() and Remove() for item manipulation.",
+            "Ensure thread safety when handling concurrent operations by using lock statements or concurrent collections like ConcurrentBag."
+          ]
+        },
+        {
+          "skill": "C#",
+          "question": "How would you troubleshoot a situation where a C# application crashes with a NullReferenceException when accessing a nested object?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the nullability of the nested object using null-conditional operators (?.) or null-coalescing operators (??) to avoid null dereferences.",
+            "Implement comprehensive error handling with try-catch blocks and logging to identify the exact point of failure in the call stack."
+          ]
+        }
+      ],
+      "resume": [
+        "C++",
+        "Python"
+      ],
+      "jd": [
+        "C#",
+        "Python"
+      ],
+      "gap": {
+        "matched_skills": [
+          "Python"
+        ],
+        "missing_skills": [
+          "C#"
+        ],
+        "matched_count": 1,
+        "missing_count": 1,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 50.0
+      },
+      "seconds": 13.072,
+      "tokens": 665,
+      "trace_id": "7159693906c0cfab773c720d7c528a50",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 13.072,
+        "tokens": 665,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E07": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "JavaScript",
+          "question": "What is a variable in JavaScript?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "A variable is a container that stores data values",
+            "Variables are declared using keywords like let, const, or var"
+          ]
+        },
+        {
+          "skill": "JavaScript",
+          "question": "How would you implement a real-time chat application using JavaScript?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Use WebSockets for bidirectional communication between client and server",
+            "Implement event listeners to handle incoming messages and update the UI dynamically"
+          ]
+        },
+        {
+          "skill": "JavaScript",
+          "question": "How would you troubleshoot a JavaScript application that crashes when handling large JSON data?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check for memory leaks by monitoring heap usage with tools like Chrome DevTools",
+            "Optimize JSON parsing by using streaming parsers instead of full parsing in memory"
+          ]
+        }
+      ],
+      "resume": [
+        "Java",
+        "SQL"
+      ],
+      "jd": [
+        "JavaScript",
+        "SQL"
+      ],
+      "gap": {
+        "matched_skills": [
+          "SQL"
+        ],
+        "missing_skills": [
+          "JavaScript"
+        ],
+        "matched_count": 1,
+        "missing_count": 1,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 50.0
+      },
+      "seconds": 10.638,
+      "tokens": 580,
+      "trace_id": "9c380d323d11a52ed79c091298c6416d",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 10.638,
+        "tokens": 580,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E06": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Docker",
+          "question": "What is Docker?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Docker is a platform for developing, shipping, and running applications using containers",
+            "Containers package an application and its dependencies into a single unit for consistent execution across environments"
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you package a Python script in Docker to ensure it runs consistently across different environments?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Create a Dockerfile with a base image (e.g., Python 3.9), install dependencies via pip, and define the command to run the script",
+            "Use a multi-stage build to minimize the final image size by separating build and runtime dependencies"
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you troubleshoot a Docker container failing to start with the error 'No such file or directory' for a specific file?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the container's filesystem using `docker exec -it <container> ls -l <path>` to verify file existence",
+            "Review the Dockerfile for correct file paths and ensure the file is copied during the build process using `COPY`"
+          ]
+        }
+      ],
+      "resume": [
+        "Python",
+        "SQL"
+      ],
+      "jd": [
+        "PYTHON",
+        "SQL",
+        "Docker"
+      ],
+      "gap": {
+        "matched_skills": [
+          "PYTHON",
+          "SQL"
+        ],
+        "missing_skills": [
+          "Docker"
+        ],
+        "matched_count": 2,
+        "missing_count": 1,
+        "required_count": 3,
+        "status": "scored",
+        "coverage_percentage": 66.67
+      },
+      "seconds": 15.239,
+      "tokens": 738,
+      "trace_id": "fad9bc0041aca598d9de71ec021949b3",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 15.239,
+        "tokens": 738,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E05": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "JavaScript",
+          "question": "What is a variable in JavaScript?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "A variable is a container that stores data values",
+            "Variables are declared using keywords like let, const, or var"
+          ]
+        },
+        {
+          "skill": "SQL",
+          "question": "How would you implement a real-time user activity tracking system using SQL?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Use a timestamped table with a users table to record activity events",
+            "Implement a trigger to automatically log user actions when they interact with the application"
+          ]
+        },
+        {
+          "skill": "JavaScript",
+          "question": "How would you troubleshoot a JavaScript application that fails to load after a successful API call?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the network tab in browser developer tools for failed API responses",
+            "Verify the error handling in the JavaScript code to ensure proper error propagation"
+          ]
+        }
+      ],
+      "resume": [
+        "JS",
+        "SQL"
+      ],
+      "jd": [
+        "JavaScript",
+        "SQL"
+      ],
+      "gap": {
+        "matched_skills": [
+          "JavaScript",
+          "SQL"
+        ],
+        "missing_skills": [],
+        "matched_count": 2,
+        "missing_count": 0,
+        "required_count": 2,
+        "status": "scored",
+        "coverage_percentage": 100.0
+      },
+      "seconds": 11.047,
+      "tokens": 588,
+      "trace_id": "6aed2cee2a0e62fec0ec8c8760ebd206",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 11.047,
+        "tokens": 588,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E04": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Python",
+          "question": "What is the difference between a list and a tuple in Python?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Lists are mutable, meaning their contents can be changed after creation",
+            "Tuples are immutable, meaning their contents cannot be changed after creation"
+          ]
+        },
+        {
+          "skill": "Python",
+          "question": "How would you implement a function in Python that calculates the factorial of a number using recursion?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Define a base case for the recursion (e.g., factorial(0) = 1)",
+            "Use the recursive formula: factorial(n) = n * factorial(n-1) for n > 0"
+          ]
+        },
+        {
+          "skill": "Python",
+          "question": "How would you troubleshoot a Python program that crashes with a 'RecursionError: maximum recursion depth exceeded'?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the recursion depth by increasing the recursion limit using sys.setrecursionlimit()",
+            "Identify the recursive function and ensure it has a proper base case to prevent infinite recursion"
+          ]
+        }
+      ],
+      "resume": [
+        "Excel",
+        "Tableau"
+      ],
+      "jd": [
+        "Python"
+      ],
+      "gap": {
+        "matched_skills": [],
+        "missing_skills": [
+          "Python"
+        ],
+        "matched_count": 0,
+        "missing_count": 1,
+        "required_count": 1,
+        "status": "scored",
+        "coverage_percentage": 0.0
+      },
+      "seconds": 11.408,
+      "tokens": 606,
+      "trace_id": "46d9807d11e9858eaba4731107173d8b",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 11.408,
+        "tokens": 606,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E03": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "SQL",
+          "question": "What is a primary key in SQL?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "A unique identifier for each record in a table",
+            "Ensures data integrity by preventing duplicate entries"
+          ]
+        },
+        {
+          "skill": "SQL",
+          "question": "How would you implement a real-time inventory tracking system using SQL?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Use a timestamped log table with transaction events",
+            "Implement row-level locking to prevent concurrent updates"
+          ]
+        },
+        {
+          "skill": "SQL",
+          "question": "How do you troubleshoot a slow SQL query that returns no results?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check for missing or incorrect WHERE clause conditions",
+            "Verify database indexes are properly configured for the query"
+          ]
+        }
+      ],
+      "resume": [
+        "Tableau",
+        "SQL",
+        "R"
+      ],
+      "jd": [
+        "SQL"
+      ],
+      "gap": {
+        "matched_skills": [
+          "SQL"
+        ],
+        "missing_skills": [],
+        "matched_count": 1,
+        "missing_count": 0,
+        "required_count": 1,
+        "status": "scored",
+        "coverage_percentage": 100.0
+      },
+      "seconds": 10.265,
+      "tokens": 574,
+      "trace_id": "1dea44ff9772a26d0d9a81f2296f52bd",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 10.265,
+        "tokens": 574,
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E02": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Docker",
+          "question": "What is Docker?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Docker is a platform for developing, shipping, and running applications using containers",
+            "Containers package an application and its dependencies into a single unit for consistent execution across environments"
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you package a Python script in Docker to ensure it runs consistently across different environments?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Create a Dockerfile with a base image (e.g., Python 3.9), install dependencies via pip, and define the command to run the script",
+            "Use a multi-stage build to minimize the final image size by separating build and runtime dependencies"
+          ]
+        },
+        {
+          "skill": "Docker",
+          "question": "How would you troubleshoot a Docker container failing to start with the error 'No such file or directory' for a specific file?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check the container's filesystem using `docker exec -it <container> ls -l <path>` to verify file existence",
+            "Review the Dockerfile for correct file paths and ensure the file is copied during the build process using `COPY`"
+          ]
+        }
+      ],
+      "resume": [
+        "Python",
+        "SQL",
+        "Excel"
+      ],
+      "jd": [
+        "Python",
+        "SQL",
+        "Docker"
+      ],
+      "gap": {
+        "matched_skills": [
+          "Python",
+          "SQL"
+        ],
+        "missing_skills": [
+          "Docker"
+        ],
+        "matched_count": 2,
+        "missing_count": 1,
+        "required_count": 3,
+        "status": "scored",
+        "coverage_percentage": 66.67
+      },
+      "seconds": 14.426,
+      "tokens": 716,
+      "trace_id": "a327f40f879add0df2be084f48e4cb58",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 14.426,
+        "tokens": 716,
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    },
+    "E01": {
+      "valid": true,
+      "status": "scored",
+      "questions": [
+        {
+          "skill": "Azure",
+          "question": "What is Azure?",
+          "difficulty": "Beginner",
+          "answer_points": [
+            "Azure is Microsoft's cloud computing platform offering services like virtual machines, storage, and databases.",
+            "It allows developers to build, deploy, and manage applications through a global network of data centers."
+          ]
+        },
+        {
+          "skill": "NLP",
+          "question": "How would you implement a realistic NLP task using Azure?",
+          "difficulty": "Intermediate",
+          "answer_points": [
+            "Use Azure Cognitive Services' Text Analytics API to process text for sentiment analysis or entity recognition.",
+            "Integrate the API with your application via REST calls or SDKs to handle real-time text processing tasks."
+          ]
+        },
+        {
+          "skill": "Azure",
+          "question": "How would you troubleshoot a specific Azure failure?",
+          "difficulty": "Advanced",
+          "answer_points": [
+            "Check Azure Monitor logs for error messages and resource usage patterns to identify the root cause.",
+            "Use Azure's diagnostic tools like Azure Storage Explorer or Azure Portal to inspect failed deployments or services."
+          ]
+        }
+      ],
+      "resume": [
+        "Python",
+        "SQL",
+        "Java",
+        "Tableau",
+        "Docker"
+      ],
+      "jd": [
+        "SQL",
+        "Python",
+        "Azure",
+        "Docker",
+        "NLP"
+      ],
+      "gap": {
+        "matched_skills": [
+          "SQL",
+          "Python",
+          "Docker"
+        ],
+        "missing_skills": [
+          "Azure",
+          "NLP"
+        ],
+        "matched_count": 3,
+        "missing_count": 2,
+        "required_count": 5,
+        "status": "scored",
+        "coverage_percentage": 60.0
+      },
+      "seconds": 15.739,
+      "tokens": 748,
+      "trace_id": "d4b5e4e32e2cbdfe9a59d67e590f52cf",
+      "scores": {
+        "schema_valid": 1,
+        "status_correct": 1,
+        "coverage_exact": 1,
+        "completed": 1,
+        "latency_seconds": 15.739,
+        "tokens": 748,
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "matched_skills": 1,
+        "missing_skills": 1,
+        "counts_exact": 1,
+        "question_targeting": 1
+      }
+    }
+  }
+}

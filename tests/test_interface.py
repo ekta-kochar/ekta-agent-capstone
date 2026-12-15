@@ -61,3 +61,45 @@ def test_personal_mode_and_clear():
     assert not ui.text_area(key="job_text").value
     assert not ui.text_area(key="cv_text").value
     assert not ui.exception
+
+
+@pytest.mark.parametrize("empty", [False, True])
+def test_pasted_analyst_cv(monkeypatch, empty):
+    from src.agent import graph
+
+    cv = ("I work as a data analyst with two years of experience.\n"
+          "I use Python and SQL to analyse customer data.\n"
+          "I create interactive dashboards using Power BI and\n"
+          "prepare monthly reports using Excel.")
+    jd = ("We are seeking a data analyst with experience in\n"
+          "Python, SQL, Power BI, Excel, Tableau and Docker.")
+    skills = ["Python", "SQL", "Power BI", "Excel"]
+    required = skills + ["Tableau", "Docker"]
+    seen = []
+
+    async def replay(model, prompt, data, schema, managed):
+        if schema is graph.Extraction:
+            seen.append(data)
+            return schema(resume=[dict(skill=s, evidence=s) for s in ([] if empty else skills)],
+                          jd=[dict(skill=s, evidence=s) for s in required])
+        return {level: dict(question=f"How would you use {skill} at {level} level?",
+                            answer_points=["Show a task", "Check the result"])
+                for level, skill in data["skills"].items()}
+
+    monkeypatch.setattr(graph, "_ask", replay)
+    ui = AppTest.from_file(str(APP), default_timeout=30).run()
+    ui.radio[1].set_value("Paste text").run()
+    ui.text_area(key="cv_text").set_value(cv)
+    ui.text_area(key="job_text").set_value(jd)
+    ui.button[1].click().run()
+    assert not ui.exception and seen == [dict(resume=cv, jd=jd)]
+    if empty:
+        assert "Score withheld" in ui.error[0].value
+        assert "result" not in ui.session_state
+        assert not ui.get("download_button")
+    else:
+        assert not ui.error
+        gap = ui.session_state["result"].state["gap"]
+        assert gap.coverage_percentage == 66.67
+        assert list(gap.matched_skills) == skills
+        assert gap.missing_skills == ("Tableau", "Docker")

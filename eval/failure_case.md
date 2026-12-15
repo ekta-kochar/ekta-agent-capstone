@@ -48,3 +48,79 @@ and the new request contract produces a validated three-level sheet through
 real MCP tools with a scripted model. The linked trace records document the historical runs. Look up E04 in each file.
 The project identifiers in the archived URLs are redacted. See [baseline](runs/benchmark-20261214-103830-0ce96.json)
 and [rerun](runs/experiment-20261214-104327-61912.json) for per-case outputs.
+
+## Manual acceptance case
+
+**A colon in the JD quotation blocked scoring.**
+
+This issue surfaced in real-world acceptance testing with a short, controlled
+input pair. It is separate from E04 and the 15 frozen evaluation cases. Both
+CVs ran through the private local workflow with Qwen3 4B and MCP. Cloud tracing
+was disabled for these inputs.
+
+### Reproduction
+
+Original CV
+
+```text
+I have experience in Python, SQL and machine learning.
+```
+
+Extended CV
+
+```text
+I have experience in Python, SQL and machine learning.
+I have developed classification and regression models.
+```
+
+Identical JD for both runs. Preserve the line break after SQL.
+
+```text
+The candidate must have experience in Python, SQL,
+machine learning, Docker and AWS.
+```
+
+| CV | Before correction | After correction | Validated questions after correction |
+|---|---|---|---:|
+| Original | 3/5 (60%) | 3/5 (60%) | 3 |
+| Extended | Score withheld | 3/5 (60%) | 3 |
+
+With the JD on one line both CVs scored 60% before the fix. The multiline
+version reproduced the error. Model outputs can vary across runs.
+
+### Diagnosis
+
+The extended CV yielded five verified labels — Python, SQL, machine learning,
+classification and regression. The last two were extra CV skills and did
+not affect the denominator. The JD labels were Python, SQL, machine learning,
+Docker and AWS. During `extract_skills`, the model returned this JD entry:
+
+```json
+{"skill": "machine learning", "evidence": "machine: learning"}
+```
+
+The label occurred in the JD. The quote did not, and it did not contain
+the intact skill name. [Extraction.check_evidence](../src/agent/schemas.py)
+rejected the batch before the scoring tool ran. The application reported
+“Skill evidence could not be verified. Score withheld.”
+
+### Correction and safeguards
+
+[extract_documents](../src/agent/graph.py) checks whether removing an
+inserted comma, colon or semicolon between words of an absent quotation
+recovers the exact bare JD label. Only when the current JD section has a
+single eligible whole-term occurrence does it substitute that original
+source span. The normal evidence checks still run on both documents.
+The scorer and reference labels are unchanged.
+
+The live rerun produced the same malformed quote on the extended case.
+Source recovery restored the exact text `machine learning`. Python, SQL
+and machine learning matched. Docker and AWS remained missing.
+
+[Regression tests](../tests/test_graph.py) replay both observed responses
+and reject absent, negated, ambiguous and partial-word evidence. Run them
+without an LLM from the repository root.
+
+```bash
+.venv/bin/python -m pytest -q tests/test_graph.py -k 'machine_learning_jd_quote or bad_quote'
+```

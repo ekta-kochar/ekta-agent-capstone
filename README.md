@@ -1,239 +1,178 @@
 # SkillAlign AI
-An AI-powered resume and job description skill gap analyser and interview preparation agent using LangGraph, MCP, Ollama and Langfuse.
 
-## Application interface
+**Sabudh GenAI mini-project · Agent Track, Project 5**
 
-After setup, start the local Ollama server as described below. From the
-repository root in a second terminal, run one of these commands:
+Resume vs. Job Description Skill Gap and Interview Preparation Agent
+
+**Demo video** · Pending upload
+
+A job seeker needs to know which skills a CV demonstrates, where the evidence is missing and what to practise before an interview. SkillAlign AI compares explicit technical skills, shows the supporting text and generates three interview questions with suggested answer points. It runs locally and exports PDF and JSON preparation sheets.
+
+**Example** · The [sample CV](data/samples/resumes/resume_02.txt) mentions Python, SQL and Excel. The [job description](data/samples/job_descriptions/jd_02.txt) asks for Python, SQL and Docker. Python and SQL match, giving **2/3 = 66.67%**. Excel carries no penalty. The interview guide asks how to package a Python script in Docker.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A["Approved sample IDs"] --> F["Filesystem MCP · read_text_file"]
+    F --> X
+    B["Private CV and pasted JD · local memory"] --> X
+    subgraph G["LangGraph · recursion limit 6"]
+        X["1. extract_skills"] --> S["2. score_gap"]
+        S --> Q["3. generate_questions"]
+    end
+    X -.-> L["Ollama · Qwen3 4B"]
+    Q -.-> L
+    S -.-> C["FastMCP · compute_skill_overlap"]
+    Q --> P["FastMCP · save_prep_sheet"]
+    P --> R["Streamlit downloads or CLI JSON"]
+    G -.-> T["Langfuse · opt-in for approved samples"]
+```
+
+1. **Extract skills.** LangChain calls Qwen3 4B on paired text sections. Pydantic checks the response structure. Python verifies the quoted evidence and skill boundaries against each source. Unsupported evidence stops scoring.
+2. **Score the gap.** The local tool trims, case-folds, maps [documented aliases](src/agent/scoring.py) and deduplicates labels. Coverage is 100 × matched unique JD skills ÷ all unique JD skills, rounded once to two decimals. C, C++ and C# remain distinct. An empty JD skill set yields no percentage. If the JD contains skills but the CV extraction is empty, the app withholds the score. Verified skill sets with no overlap still score 0%.
+3. **Generate questions.** One batch assigns beginner, intermediate and advanced questions across up to three missing skills in extraction order. Full coverage targets demonstrated skills. Invalid items produce a warning. An unscorable JD prompts a request for clearer input.
+
+### Technology and boundaries
+
+| Component | Responsibility |
+|---|---|
+| Python 3.11, LangGraph, Pydantic | Typed shared state, fixed execution order and validated tool inputs |
+| LangChain, Ollama | Structured local inference with thinking disabled and an 8,192-token context |
+| langchain-mcp-adapters | Opens two stdio servers and exposes three tools |
+| Official Filesystem MCP | Read-only access under the sample directory, restricted by the [manifest](data/manifest.json) |
+| Python FastMCP | Deterministic overlap and validated report creation |
+| Streamlit, pypdf, defusedxml, ReportLab | CV input, previews and report downloads |
+| Langfuse Cloud | Versioned prompts, masked traces, dataset experiments and numeric scores |
+
+## Run locally
+
+Tested on Apple Silicon macOS with Python 3.11.9, Node.js 26.3.0, npm 11.16.0 and Ollama 0.40.22. Use a shell with Git, Python 3.11, Node.js, npm and npx available. After cloning, run commands from the repository root.
+
+### 1. Install the locked dependencies
+
+```bash
+git clone https://github.com/ekta-kochar/ekta-agent-capstone.git
+cd ekta-agent-capstone
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
+npm ci --ignore-scripts
+npm ls --depth=0
+cp -n .env.example .env
+```
+
+If you already have the checkout containing this README, skip the first two commands. The Python dependencies include FastMCP. npm installs the official filesystem server locally. The agent starts and closes both servers automatically. No separate MCP service or Docker setup is required.
+
+### 2. Start Ollama and download the model
+
+If Ollama is installed, start the app or run `ollama serve` in a separate terminal. Use only one server on port 11434. In the project terminal run:
+
+```bash
+ollama pull qwen3:4b
+ollama list
+```
+
+<details>
+<summary>Alternative for macOS · verified project-local Ollama archive</summary>
+
+With no other Ollama server running, use the following commands from the project root.
+
+```bash
+mkdir -p .ollama/runtime
+curl -fsSL --retry 2 https://github.com/ollama/ollama/releases/download/v0.40.22/ollama-darwin.tgz -o .ollama/runtime.tgz
+echo '52d17a0e4611b998c30aab437361a93503e0a9d0c9dc89e8f7eec21794aaa042  .ollama/runtime.tgz' | shasum -a 256 -c - && tar -xzf .ollama/runtime.tgz -C .ollama/runtime
+OLLAMA_MODELS="$PWD/.ollama/models" OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 .ollama/runtime/ollama serve
+```
+
+Keep that terminal open. In another terminal at the project root run `.ollama/runtime/ollama pull qwen3:4b`. The verified local model ID was `359d7dd4bcda`. Model tags can change.
+
+</details>
+
+### 3. Launch SkillAlign AI
 
 ```bash
 .venv/bin/python -m streamlit run streamlit_app.py
+```
+
+Open the local URL printed by Streamlit. Choose **Try a Demo**, select `resume_02` and `jd_02`, then click **Analyse Skills**. Inspect the evidence and download either report. The CLI runs the same sample without a browser.
+
+```bash
 .venv/bin/python -m src.app --resume resume_02 --jd jd_02
 ```
 
-Open [the dashboard](http://127.0.0.1:8501). **Analyse My CV** is the
-default. Upload a text PDF, DOCX or UTF-8 TXT file, or paste the CV. Paste
-the full job description. The optional company and job title appear on the
-downloads and do not influence scoring. Expand the previews to check the
-extracted text before clicking **Analyse Skills**.
+**Privacy.** In **Analyse My CV**, upload a text PDF, DOCX or UTF-8 TXT file, or paste the CV. Paste the JD and check both previews. This mode fixes inference to loopback Qwen3, disables tracing and builds the report in memory. Clear personal data after use. Downloads can contain personal text. Approved samples instead save JSON under ignored `outputs/`. Never put personal files in `data/samples/`.
 
-Personal mode is for this local machine. Run with the supplied loopback-only
-Streamlit configuration and local Ollama command. There is no Langfuse option
-in this mode. The model endpoint is fixed to local Qwen3 4B. The graph
-extracts named skills from both documents, checks evidence locally
-and uses the MCP scorer and in-memory sheet response. It never adds
-uploads to the sample folder. The application keeps personal input and
-results in session memory. Choose **Clear personal data** after reviewing.
-This resets the interface, not browser downloads or OS memory caches.
-PDF and JSON downloads can contain personal evidence. Store them securely.
+### 4. Configure Langfuse for public samples and evaluation
 
-Uploads are limited to 5 MB, 30 PDF pages, 25 MiB unpacked DOCX and 60,000
-characters per document. Oversized or unreadable inputs produce errors.
-Use text-based documents. Images, complex layout and columns may lose
-information or change reading order. A page without extractable text
-requires OCR or a manual paste. Inspect the preview for mixed image/text
-pages. Long documents take additional model calls.
+Local analysis needs no Cloud account. For tracing, create a Langfuse Cloud project and a project key pair. Set `LANGFUSE_HOST` to the regional project host and enter `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` in the ignored `.env`. Keep keys out of Git. See [.env.example](.env.example).
 
-**Try a Demo** uses only approved samples. Demo and CLI analyses save a
-sheet under ignored outputs/. Switching documents clears stale results.
-Demo tracing is off by default. Enable the Langfuse toggle or CLI --trace option
-to sync prompts and send masked traces. Elapsed time includes workflow setup
-and any tracing overhead. Tokens are the sum of Ollama input and output usage
-across generations, or unavailable if incomplete.
+The demo reads exported `OLLAMA_MODEL` and `OLLAMA_BASE_URL` overrides from the shell. Both modes set `num_ctx=8192` in code. The template documents this fixed value. The Langfuse client reads its settings directly from `.env`.
 
-Run the interface checks with Ollama active:
-
-```bash
-SKILLALIGN_LIVE=1 .venv/bin/python -m pytest -q tests/test_interface.py tests/test_documents.py
-```
-
-## SkillAlign AI · Local setup
-
-Sabudh GenAI, Agent Track, Project 5. This setup checks local inference on a
-synthetic resume and JD. Skill scoring runs offline. The three-node workflow uses local Ollama and MCP.
-
-### Python on Apple Silicon
-
-Run from the repository root with native Python 3.11.9. The pinned versions
-in requirements.txt include transitive dependencies. requirements.in lists
-the direct dependencies, including the MCP SDK's FastMCP implementation.
-
-```bash
-python3 --version
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pip check
-```
-
-### Local Ollama on macOS
-
-For a fresh checkout, download and verify the standalone macOS build once.
-Skip this block when the project runtime is already present.
-
-```bash
-mkdir -p .ollama/runtime && \
-  curl -fsSL --retry 2 https://github.com/ollama/ollama/releases/download/v0.40.22/ollama-darwin.tgz -o .ollama/runtime.tgz && \
-  echo '52d17a0e4611b998c30aab437361a93503e0a9d0c9dc89e8f7eec21794aaa042  .ollama/runtime.tgz' | shasum -a 256 -c - && \
-  tar -xzf .ollama/runtime.tgz -C .ollama/runtime && \
-  ls .ollama/runtime && \
-  file .ollama/runtime/ollama
-```
-
-In one terminal, start the local server. Keep this terminal open during
-the demonstration and press Ctrl+C afterwards. Only use one server on port 11434.
-
-```bash
-OLLAMA_MODELS="$PWD/.ollama/models" OLLAMA_HOST=127.0.0.1:11434 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_NO_CLOUD=1 .ollama/runtime/ollama serve
-```
-
-In another terminal at the repository root, pull the model once and run the check.
-
-```bash
-.ollama/runtime/ollama pull qwen3:4b
-.venv/bin/python scripts/check_ollama.py
-.ollama/runtime/ollama ps
-```
-
-The test requests 8,192 context tokens and disables thinking. It compares
-two runs against hand-written skill sets and checks evidence against each
-source. The first run includes loading time if the model was unloaded.
-The model tag can change upstream. Use the model ID from
-`.ollama/runtime/ollama list` to compare installations.
-
-No credentials are needed for this check. For future tracing, copy
-`.env.example` to `.env` and use the regional host and keys from your
-Langfuse Cloud project. Keep private inputs in data/private/ and generated
-reports in outputs/. Only approved public samples belong in data/samples/.
-
-## Skill coverage
-
-[Sample preparation and licences](data/README.md) describe the public teaching
-pair. Run the offline tests from the repository root:
-
-```bash
-.venv/bin/python -m pytest -q
-```
-
-`src/agent/scoring.py` compares extracted labels. Strip surrounding whitespace,
-case-fold, expand whole-label aliases (JS → JavaScript, ML → Machine Learning,
-NLP → Natural Language Processing, Structured Query Language → SQL), then
-deduplicate. Preserve the first trimmed JD spelling and order. Punctuation
-matters, including in C++, C# and C. No fuzzy matching or proficiency weighting.
-
-Coverage = 100 × matched unique requirements / unique JD requirements.
-Round once to two decimals. Python, SQL and Excel against Python, SQL and
-Docker gives 2/3 (66.67%), with Docker missing. Extra skills have no penalty.
-No resume skills gives 0% against a nonempty requirement set. No JD skills
-gives unscorable with a null percentage. Blank documents and blank labels
-fail validation. Evidence checks confirm literal support, not proficiency
-or whether a sentence negates a skill.
-
-These tests use hand-labelled skills and do not measure model extraction accuracy.
-
-## MCP integration
-
-Use Node.js with npm and npx (tested on Node 26.3.0). Install the locked
-official filesystem package locally once from the repository root:
-
-```bash
-npm ci --ignore-scripts
-.venv/bin/python -m pytest -q tests/test_mcp_tools.py
-```
-
-The tests open real stdio sessions. No model, credentials or background
-server is needed. The client uses the installed Node executable directly
-and starts FastMCP with the active Python interpreter. Both close when the
-`agent_tools()` async context ends.
-
-- `read_text_file` accepts a manifest ID such as `resume_01` or `jd_01`.
-  Only this wrapper reaches the agent. The official server runs read-only
-  under data/samples/. The wrapper rejects unlisted IDs, symlinks, unsupported
-  extensions and blank documents. Treat returned text as untrusted data.
-- `compute_skill_overlap` accepts resume_skills and jd_skills lists.
-  The hand-labelled public pair scores 3/5 with Azure and NLP missing.
-- `save_prep_sheet` accepts a sheet containing the same lists and questions
-  with skill and question fields. Use exact JD labels, targeting at least one
-  gap when present. With full coverage use a matched skill. With no requirements
-  pass an empty question list to save a request for better input.
-  The server recomputes the score, creates a unique JSON file exclusively
-  in outputs/ and returns its filename. Tests remove their own generated sheet.
-
-## Sequential workflow
-
-Start Ollama as above, install the locked dependencies and run:
-
-```bash
-SKILLALIGN_LIVE=1 .venv/bin/python -m pytest -qs tests/test_graph_live.py
-```
-
-Each case calls `await run_workflow(resume_id, jd_id)` in src/agent/graph.py.
-The three LangGraph nodes run once in order with recursion_limit=6:
-
-1. extract_skills reads approved text through MCP. Qwen3 4B (8192 context,
-   temperature 0, thinking disabled) returns labels with verbatim evidence.
-2. score_gap calls the deterministic MCP scorer and checks returned counts.
-3. generate_questions targets missing skills, or demonstrated skills for full
-   coverage. If unscorable, skip generation and request better input.
-   The save tool recomputes coverage and writes a unique file under outputs/.
-
-The live tests retain generated sheets. They compare four document skill sets
-to hand labels. These short examples do not measure general extraction accuracy.
-Literal evidence cannot establish proficiency. Question checks verify target
-labels and basic wording, not the technical quality of a question.
-
-## Opt-in Langfuse Cloud tracing
-
-Create a dedicated Langfuse Cloud project. In Project Settings → API Keys,
-create a project key pair. Put LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and
-the regional LANGFUSE_HOST from that project in the ignored .env. Start
-Ollama as above. Normal tests and unconfigured workflow calls remain offline.
+Enable **Langfuse Cloud tracing** in demo mode or append `--trace` to the CLI command. The client synchronises missing prompt revisions and rejects drift. The submission uses extraction v3 and questions v5. To run two traced examples and verify session, tags, stage order, masked tool inputs and outputs, latency and tokens:
 
 ```bash
 .venv/bin/python -m scripts.verify_traces
 ```
 
-This command creates missing versioned prompt labels
-for skillalign-extract and skillalign-questions, checks their text against
-src/prompts.py and runs the two approved pairs with extraction v3 and questions v5 in a shared session.
-It stops on unexpected prompt changes. No production label is required.
-A shared Langfuse handler links prompt templates to Ollama generations.
-Trace duration is wall time. Token counts are read from child generations.
+## Tests and evaluation
 
-The SDK mask allows public skill labels, sample IDs, counts and selected
-metadata. Document text, raw model responses, evidence, paths and free-form
-questions are withheld. Only use the prepared public examples.
-After flushing, the script checks Cloud trace details before writing a
-metrics summary and authenticated trace URL under docs/langfuse_traces/.
-Keep the project private and review summaries before sharing.
-[Local checks and historical prompt failures](docs/langfuse_traces/local-check.md)
-are separate from Cloud verification.
+```bash
+# Offline suite with local MCP servers
+.venv/bin/python -m pytest -q
+# Include the five Ollama integration tests
+SKILLALIGN_LIVE=1 .venv/bin/python -m pytest -q
+# Start a new Langfuse Dataset experiment
+.venv/bin/python -m eval.run_eval
+```
 
-### Interview preparation downloads
+[Evaluation instructions](eval/README.md) explain Cloud readback and metric definitions. The runner verifies the frozen files and Cloud labels before inference. Review generated trace URLs for project identifiers before sharing.
 
-Both modes use one structured question request. Three levels rotate through
-the first three missing skill labels in JD extraction order. With full coverage
-they target demonstrated skills. A warning identifies incomplete question batches.
-PDF and JSON reports include verified CV evidence and answer points.
+### Verified results · 15 December 2026
 
-Coverage measures overlap of explicit technical skill names. It cannot measure
-proficiency, interpret qualifications or resolve alternatives. Inspect extracted
-evidence for omissions. Long documents use paired sections and can require
-additional extraction calls. Failed evidence checks stop scoring.
+The [15 cases](eval/dataset.json) are **small, simplified and reused**. They include one Kaggle-derived teaching pair, a synthetic scoring control and 13 further synthetic cases. Reference labels were written independently of the scorer, without a second annotator. The same cases informed prompt fixes. These results cannot estimate accuracy on unseen CVs.
 
-## Evaluation · 14 December 2026
+| Measure | Verified result |
+|---|---:|
+| Micro precision / recall / F1 | 100% / 100% / 100% across 56 reference labels |
+| Exact coverage | 12/12 scorable cases |
+| Expected unscorable or blank status | 3/3 |
+| Matched sets, missing sets and counts | 13/13 each |
+| Valid preparation sheets | 13/13 eligible, 13/15 overall |
+| Automated question targeting | 12/12 cases, 36 questions |
+| Cloud experiment links and numerical scores | 15/15 links, 219 scores verified |
+| Median elapsed time / total tokens | 11.146 seconds / 7,971 tokens |
 
-The corrected Langfuse experiment returned 13 valid preparation sheets and
-two expected input rejections. Three initial question-generation failures
-were corrected. All 12 scorable pairs passed automated targeting checks.
-The 15 short cases include 13 synthetic examples newly written for evaluation.
-The same examples were reused after prompt correction.
+[Verification report](eval/submission-verification.md) · [Per-case results](eval/runs/experiment-20261215-124820-2e4a7.json) · [Sanitised trace evidence](docs/langfuse_traces/experiment-20261215-124820-2e4a7.json)
 
-![SkillAlign evaluation results](eval/plots/quality.png)
+![Extraction metrics and workflow pass counts](eval/plots/experiment-20261215-124820-2e4a7/quality.png)
 
-[Evaluation command and methods](eval/README.md) ·
-[Results and timing plot](eval/summary.md) ·
-[Failure, correction and trace links](eval/failure_case.md)
+![Seconds and tokens for each of the 15 cases](eval/plots/experiment-20261215-124820-2e4a7/runtime.png)
 
-These are historical results from the earlier per-skill question contract.
-The current evaluator checks three questions total. No historical metrics
-were recomputed.
+### Failure and correction
+
+In [E04](eval/failure_case.md), a CV listed Excel and Tableau while the JD required Python. The 0% score was correct, but the model copied incomplete question openings from prompt v3. Pydantic rejected the sheet. Prompt v4 removed those fragments and supplied a complete example. The same case then passed. The current v5 batch also passed with three Python questions. Historical and current question-count rules differ.
+
+A separate [manual acceptance test](eval/failure_case.md#manual-acceptance-case) exposed an invented colon in the JD quote `machine: learning`. Scoring stopped despite a correct skill label. The correction recovers a unique source span and revalidates it. Both CV variants then scored 3/5 (60%). This example was kept outside the frozen 15 cases.
+
+### Reproducibility check
+
+A fresh local clone of `a0e8ca7` installed the locked dependencies and passed `pip check`. The offline suite passed 103 tests and skipped five live tests. Streamlit responded to its health check. The CLI reproduced 66.67% coverage and three Docker questions using the existing local Ollama service. These [initial checks](eval/verification-before-jd-fix.md) preceded the quotation correction. The Langfuse results above include the quotation fix and precede the empty-CV-extraction safeguard. All 111 offline tests passed, including [both pasted CV regression cases](tests/test_interface.py). Five live tests were skipped.
+
+## Repository guide
+
+| Path | Contents |
+|---|---|
+| [data/](data/) | [Provenance and licences](data/README.md), manifest, samples and [example query](data/sample_queries.json) |
+| [src/agent/](src/agent/) | [Graph](src/agent/graph.py), [MCP client](src/agent/mcp_client.py), [FastMCP tools](src/agent/mcp_server.py), validation and scoring |
+| [src/](src/) | [CLI](src/app.py), [configuration](src/config.py), [prompts](src/prompts.py), parsing and PDF export |
+| [streamlit_app.py](streamlit_app.py) | Interactive interface |
+| [eval/](eval/) | Frozen inputs, [experiment runner](eval/run_eval.py), metrics, plots and failure analysis |
+| [docs/langfuse_traces/](docs/langfuse_traces/) | Sanitised evidence and historical checks |
+| [tests/](tests/) and [scripts/](scripts/) | Regression tests and verification utilities |
+
+## Limitations and future work
+
+Coverage measures explicit skill mentions. It cannot establish proficiency, weigh preferred qualifications or resolve alternative requirements. A missing match means the skill was not evidenced in the extracted CV text. Scanned PDFs need OCR before upload. Long documents require additional extraction calls. Automated question checks cannot establish answer quality.
+
+A future evaluation should use unseen full-length documents, independently reviewed labels and human ratings of interview questions.

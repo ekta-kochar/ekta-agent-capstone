@@ -1,0 +1,904 @@
+{
+  "run": "experiment-20261215-114846-af4dc",
+  "experiment_items": 15,
+  "cases": {
+    "E01": {
+      "trace_id": "d4b5e4e32e2cbdfe9a59d67e590f52cf",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 7.564,
+        "score_gap": 0.022,
+        "generate_questions": 7.466
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        350,
+        398
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "d4b5e4e32e2cbdfe9a59d67e590f52cf",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 7.564,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 398,
+            "input_tokens": 182,
+            "output_tokens": 216
+          },
+          "score_gap": {
+            "seconds": 0.022,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 7.466,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 350,
+            "input_tokens": 135,
+            "output_tokens": 215
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    },
+    "E02": {
+      "trace_id": "a327f40f879add0df2be084f48e4cb58",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 4.777,
+        "score_gap": 0.008,
+        "generate_questions": 8.966
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        413,
+        303
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "a327f40f879add0df2be084f48e4cb58",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 4.777,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 303,
+            "input_tokens": 170,
+            "output_tokens": 133
+          },
+          "score_gap": {
+            "seconds": 0.008,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 8.966,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 413,
+            "input_tokens": 157,
+            "output_tokens": 256
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    },
+    "E03": {
+      "trace_id": "1dea44ff9772a26d0d9a81f2296f52bd",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 3.689,
+        "score_gap": 0.018,
+        "generate_questions": 5.912
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        306,
+        268
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "1dea44ff9772a26d0d9a81f2296f52bd",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 3.689,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 268,
+            "input_tokens": 173,
+            "output_tokens": 95
+          },
+          "score_gap": {
+            "seconds": 0.018,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 5.912,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 306,
+            "input_tokens": 137,
+            "output_tokens": 169
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    },
+    "E04": {
+      "trace_id": "46d9807d11e9858eaba4731107173d8b",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 2.743,
+        "score_gap": 0.007,
+        "generate_questions": 7.982
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        368,
+        238
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "46d9807d11e9858eaba4731107173d8b",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 2.743,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 238,
+            "input_tokens": 162,
+            "output_tokens": 76
+          },
+          "score_gap": {
+            "seconds": 0.007,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 7.982,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 368,
+            "input_tokens": 134,
+            "output_tokens": 234
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    },
+    "E05": {
+      "trace_id": "6aed2cee2a0e62fec0ec8c8760ebd206",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 3.334,
+        "score_gap": 0.006,
+        "generate_questions": 7.019
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        332,
+        256
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "6aed2cee2a0e62fec0ec8c8760ebd206",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 3.334,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 256,
+            "input_tokens": 163,
+            "output_tokens": 93
+          },
+          "score_gap": {
+            "seconds": 0.006,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 7.019,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 332,
+            "input_tokens": 137,
+            "output_tokens": 195
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    },
+    "E06": {
+      "trace_id": "fad9bc0041aca598d9de71ec021949b3",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 5.469,
+        "score_gap": 0.011,
+        "generate_questions": 9.002
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        413,
+        325
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "fad9bc0041aca598d9de71ec021949b3",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 5.469,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 325,
+            "input_tokens": 172,
+            "output_tokens": 153
+          },
+          "score_gap": {
+            "seconds": 0.011,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 9.002,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 413,
+            "input_tokens": 157,
+            "output_tokens": 256
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    },
+    "E07": {
+      "trace_id": "9c380d323d11a52ed79c091298c6416d",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 3.394,
+        "score_gap": 0.007,
+        "generate_questions": 6.549
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        325,
+        255
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "9c380d323d11a52ed79c091298c6416d",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 3.394,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 255,
+            "input_tokens": 162,
+            "output_tokens": 93
+          },
+          "score_gap": {
+            "seconds": 0.007,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 6.549,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 325,
+            "input_tokens": 134,
+            "output_tokens": 191
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    },
+    "E08": {
+      "trace_id": "7159693906c0cfab773c720d7c528a50",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 3.45,
+        "score_gap": 0.007,
+        "generate_questions": 8.922
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        401,
+        264
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "7159693906c0cfab773c720d7c528a50",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 3.45,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 264,
+            "input_tokens": 167,
+            "output_tokens": 97
+          },
+          "score_gap": {
+            "seconds": 0.007,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 8.922,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 401,
+            "input_tokens": 135,
+            "output_tokens": 266
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    },
+    "E09": {
+      "trace_id": "7f323e463783400dcee289a0b5169da9",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 2.799,
+        "score_gap": 0.008,
+        "generate_questions": 8.517
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        413,
+        241
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "7f323e463783400dcee289a0b5169da9",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 2.799,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 241,
+            "input_tokens": 165,
+            "output_tokens": 76
+          },
+          "score_gap": {
+            "seconds": 0.008,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 8.517,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 413,
+            "input_tokens": 157,
+            "output_tokens": 256
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    },
+    "E10": {
+      "trace_id": "2da08f3f4de2f2db0a2199303e49236e",
+      "experiment_link": true,
+      "verified_scores": 15,
+      "expected_scores": 15,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 1.508,
+        "score_gap": 0.007,
+        "generate_questions": 0.003
+      },
+      "prompts": [
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        199
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ]
+    },
+    "E11": {
+      "trace_id": "5b8fff9ce9351b9e5d65e7085b1dc9da",
+      "experiment_link": true,
+      "verified_scores": 6,
+      "expected_scores": 6,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 0.013
+      },
+      "prompts": [],
+      "tokens": [],
+      "tools": [
+        "read_text_file"
+      ]
+    },
+    "E12": {
+      "trace_id": "6f5b496217231d83c58008f27243e83d",
+      "experiment_link": true,
+      "verified_scores": 6,
+      "expected_scores": 6,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 0.009
+      },
+      "prompts": [],
+      "tokens": [],
+      "tools": [
+        "read_text_file",
+        "read_text_file"
+      ]
+    },
+    "E13": {
+      "trace_id": "70f320fc4d52f9ce7b241f9f413231f9",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 2.836,
+        "score_gap": 0.017,
+        "generate_questions": 9.017
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        413,
+        248
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "70f320fc4d52f9ce7b241f9f413231f9",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 2.836,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 248,
+            "input_tokens": 172,
+            "output_tokens": 76
+          },
+          "score_gap": {
+            "seconds": 0.017,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 9.017,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 413,
+            "input_tokens": 157,
+            "output_tokens": 256
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    },
+    "E14": {
+      "trace_id": "9c7d786e2ba24c5dfb1a74f3b5b12358",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 3.432,
+        "score_gap": 0.008,
+        "generate_questions": 5.731
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        308,
+        262
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "9c7d786e2ba24c5dfb1a74f3b5b12358",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 3.432,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 262,
+            "input_tokens": 165,
+            "output_tokens": 97
+          },
+          "score_gap": {
+            "seconds": 0.008,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 5.731,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 308,
+            "input_tokens": 137,
+            "output_tokens": 171
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    },
+    "E15": {
+      "trace_id": "d0463b2ed758d07c09270c0fddf198e7",
+      "experiment_link": true,
+      "verified_scores": 16,
+      "expected_scores": 16,
+      "session_match": true,
+      "tags": [
+        "skillalign",
+        "public-samples"
+      ],
+      "stage_seconds": {
+        "extract_skills": 5.237,
+        "score_gap": 0.023,
+        "generate_questions": 8.5
+      },
+      "prompts": [
+        [
+          "skillalign-questions",
+          5
+        ],
+        [
+          "skillalign-extract",
+          3
+        ]
+      ],
+      "tokens": [
+        385,
+        287
+      ],
+      "tools": [
+        "compute_skill_overlap",
+        "read_text_file",
+        "read_text_file",
+        "save_prep_sheet"
+      ],
+      "verified_workflow": {
+        "trace_id": "d0463b2ed758d07c09270c0fddf198e7",
+        "session_id": "skillalign-b596007f60b84f9d8efa6e60ee904096",
+        "stages": {
+          "extract_skills": {
+            "seconds": 5.237,
+            "prompt": "skillalign-extract",
+            "version": 3,
+            "tokens": 287,
+            "input_tokens": 173,
+            "output_tokens": 114
+          },
+          "score_gap": {
+            "seconds": 0.023,
+            "tokens": 0
+          },
+          "generate_questions": {
+            "seconds": 8.5,
+            "prompt": "skillalign-questions",
+            "version": 5,
+            "tokens": 385,
+            "input_tokens": 137,
+            "output_tokens": 248
+          }
+        },
+        "tools": [
+          "compute_skill_overlap",
+          "read_text_file",
+          "read_text_file",
+          "save_prep_sheet"
+        ]
+      }
+    }
+  },
+  "historical_E04": {
+    "benchmark-20261214-103830-0ce96": {
+      "coverage_exact": 1.0,
+      "schema_valid": 0.0,
+      "question_targeting": 0.0
+    },
+    "experiment-20261214-104327-61912": {
+      "coverage_exact": 1.0,
+      "schema_valid": 1.0,
+      "question_targeting": 1.0
+    }
+  }
+}

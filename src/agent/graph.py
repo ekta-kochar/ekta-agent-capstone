@@ -1,6 +1,7 @@
 """Three sequential nodes, with MCP sessions scoped to one run."""
 import json
 import os
+import re
 from itertools import zip_longest
 
 from langchain_core.callbacks import BaseCallbackHandler
@@ -90,6 +91,14 @@ async def extract_documents(model, docs, managed=None):
     for cv, jd in zip_longest(chunks(docs.resume, 1700), chunks(docs.jd, 1700), fillvalue=""):
         pair = {"resume": cv, "jd": jd}
         result = await _ask(model, prompt, pair, Extraction, managed)
+        # Recover only a bare JD label with inserted punctuation between words.
+        # Never use the generated quotation as evidence or guess between occurrences.
+        for i, item in enumerate(result.jd):
+            if (item.evidence != item.skill and item.evidence not in jd and
+                    re.sub(r"(?<=\w)[,:;](?=\s)", "", item.evidence) == item.skill):
+                hits = [hit for hit, _, _ in EvidenceIndex(jd).occurrences(item.skill)]
+                if len(hits) == 1:
+                    result.jd[i] = item.model_copy(update={"evidence": hits[0].evidence})
         result.check_evidence(docs)
         for field in found:
             for item in getattr(result, field):
@@ -144,6 +153,8 @@ def build_graph(tools, model, trace=None, *, private_docs=None):
             docs = Documents(resume=await read({"document_id": state["resume_id"]}),
                              jd=await read({"document_id": state["jd_id"]}))
         extraction = await extract_documents(model, docs, prompts.get("extract"))
+        if extraction.jd and not extraction.resume:
+            raise WorkflowError("No CV skills were extracted. Score withheld. Check the CV preview and retry.")
         evidence = [
             Skill(skill=item.skill, evidence=next(
                 (line for line in docs.resume.splitlines() if item.evidence in line), item.evidence
